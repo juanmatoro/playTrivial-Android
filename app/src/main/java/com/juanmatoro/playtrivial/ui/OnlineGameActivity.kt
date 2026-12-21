@@ -2,6 +2,7 @@ package com.juanmatoro.playtrivial.ui
 
 import android.content.Intent
 import android.os.Bundle
+import android.view.WindowManager
 import androidx.activity.addCallback
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
@@ -64,6 +65,8 @@ class OnlineGameActivity : AppCompatActivity() {
         binding = ActivityOnlineGameBinding.inflate(layoutInflater)
         setContentView(binding.root)
         setSupportActionBar(binding.toolbar)
+        // Si la pantalla se apaga mientras juega otro, el sistema puede cortar la conexión
+        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         supportActionBar?.subtitle = getString(R.string.you_are, myName.orEmpty())
 
         // El padding del layout se conserva y se le suma lo que ocupen las barras del sistema,

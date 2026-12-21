@@ -341,7 +341,9 @@ Las categorías viajan siempre como su `id` entero (0 Geografía … 5 Deportes)
 
 - Un invitado se va de la sala: se libera su nombre y se difunde un `lobby` nuevo.
 - Un invitado se va durante la partida: queda marcado `disconnected`, se saltan sus turnos y, si era el suyo, la pregunta pendiente se borra y el turno pasa al siguiente conectado. Si solo queda el anfitrión, la partida **continúa** (puede terminarla con «Salir»), igual que en iOS.
-- El anfitrión cierra o se cae: los invitados ven «El anfitrión ha cerrado la partida.» y vuelven al inicio.
+- El anfitrión cierra o se cae: los invitados ven «Se ha perdido la conexión con el anfitrión: ha cerrado la partida o ha salido de la app.» y vuelven al inicio.
+- Durante la partida en red la pantalla no se apaga sola (`FLAG_KEEP_SCREEN_ON` en `OnlineGameActivity`), porque si el sistema duerme la app se pueden cortar las conexiones.
+- Al empezar la partida, el anfitrión deja de anunciarla y cierra el `ServerSocket`: ya no puede entrar nadie más, y un fallo del anuncio ya no termina la partida. Las conexiones con los jugadores siguen abiertas.
 
 **Detalles de Android.**
 

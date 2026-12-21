@@ -40,6 +40,8 @@ class OnlineSession private constructor(
         val MAX_PLAYERS = Player.funNames.size
         const val CONNECT_TIMEOUT_MS = 5_000
         const val SEARCH_TIMEOUT_MS = 15_000L
+        private const val HOST_LOST_MESSAGE =
+            "Se ha perdido la conexión con el anfitrión: ha cerrado la partida o ha salido de la app."
 
         /** Sesión activa, compartida entre la sala y la pantalla de juego. */
         var current: OnlineSession? = null
@@ -154,7 +156,8 @@ class OnlineSession private constructor(
                 announce(port)
             }
         }, onFailed = { errorCode ->
-            lost("No se ha podido anunciar la partida en la red (error $errorCode).")
+            // Con la partida empezada el anuncio ya no hace falta: su fallo no la corta
+            if (!isGameStarted) lost("No se ha podido anunciar la partida en la red (error $errorCode).")
         })
     }
 
@@ -220,6 +223,10 @@ class OnlineSession private constructor(
     fun startGame(timeLimit: Int?, questionTimeLimit: Int?) {
         if (!isHost || isGameStarted) return
         isGameStarted = true
+        // Ya no puede entrar nadie más: se deja de anunciar la partida y de aceptar conexiones
+        nsd.unregister()
+        runCatching { serverSocket?.close() }
+        serverSocket = null
         val game = HostGame(players, timeLimit, questionTimeLimit) { snapshot -> publish(snapshot) }
         hostGame = game
         game.start()
@@ -277,7 +284,7 @@ class OnlineSession private constructor(
             connection = peer
             peer.start(
                 onMessage = { message -> handleFromHost(message) },
-                onClosed = { lost("El anfitrión ha cerrado la partida.") }
+                onClosed = { lost(HOST_LOST_MESSAGE) }
             )
             peer.send(NetworkMessage.hello())
         }
