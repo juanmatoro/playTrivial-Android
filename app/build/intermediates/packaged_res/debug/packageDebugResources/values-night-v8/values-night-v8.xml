@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <style name="Base.Theme.PlayTrivial" parent="Theme.Material3.DayNight.NoActionBar">
-        <item name="colorPrimary">@color/category_geography</item>
-        <item name="colorOnPrimary">@color/white</item>
-    </style>
-</resources>
