@@ -366,7 +366,7 @@ Las categorías viajan siempre como su `id` entero (0 Geografía … 5 Deportes)
 
 ## Próximos pasos
 
-- Evitar que se repitan preguntas ya respondidas.
+- Evitar que a un mismo jugador se le repita una pregunta dentro de la misma partida (en local y en red).
 - Guardar un histórico de partidas.
 - Guardar automáticamente después de cada respuesta.
 - Permitir escribir el nombre de cada jugador.
