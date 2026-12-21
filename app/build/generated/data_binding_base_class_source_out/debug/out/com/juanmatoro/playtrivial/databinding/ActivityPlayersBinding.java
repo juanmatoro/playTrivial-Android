@@ -48,6 +48,9 @@ public final class ActivityPlayersBinding implements ViewBinding {
   public final MaterialButton increaseButton;
 
   @NonNull
+  public final MaterialButton onlineButton;
+
+  @NonNull
   public final TextView playersCountLabel;
 
   @NonNull
@@ -69,10 +72,10 @@ public final class ActivityPlayersBinding implements ViewBinding {
       @NonNull LinearLayout content, @NonNull MaterialCardView continueCard,
       @NonNull TextView continueSubtitle, @NonNull MaterialButton decreaseButton,
       @NonNull MaterialButton durationButton, @NonNull LinearLayout durationRow,
-      @NonNull MaterialButton increaseButton, @NonNull TextView playersCountLabel,
-      @NonNull MaterialButton questionTimeButton, @NonNull LinearLayout questionTimeRow,
-      @NonNull LinearLayout root, @NonNull MaterialButton startButton,
-      @NonNull MaterialToolbar toolbar) {
+      @NonNull MaterialButton increaseButton, @NonNull MaterialButton onlineButton,
+      @NonNull TextView playersCountLabel, @NonNull MaterialButton questionTimeButton,
+      @NonNull LinearLayout questionTimeRow, @NonNull LinearLayout root,
+      @NonNull MaterialButton startButton, @NonNull MaterialToolbar toolbar) {
     this.rootView = rootView;
     this.appBar = appBar;
     this.content = content;
@@ -82,6 +85,7 @@ public final class ActivityPlayersBinding implements ViewBinding {
     this.durationButton = durationButton;
     this.durationRow = durationRow;
     this.increaseButton = increaseButton;
+    this.onlineButton = onlineButton;
     this.playersCountLabel = playersCountLabel;
     this.questionTimeButton = questionTimeButton;
     this.questionTimeRow = questionTimeRow;
@@ -165,6 +169,12 @@ public final class ActivityPlayersBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.onlineButton;
+      MaterialButton onlineButton = ViewBindings.findChildViewById(rootView, id);
+      if (onlineButton == null) {
+        break missingId;
+      }
+
       id = R.id.playersCountLabel;
       TextView playersCountLabel = ViewBindings.findChildViewById(rootView, id);
       if (playersCountLabel == null) {
@@ -199,7 +209,8 @@ public final class ActivityPlayersBinding implements ViewBinding {
 
       return new ActivityPlayersBinding((LinearLayout) rootView, appBar, content, continueCard,
           continueSubtitle, decreaseButton, durationButton, durationRow, increaseButton,
-          playersCountLabel, questionTimeButton, questionTimeRow, root, startButton, toolbar);
+          onlineButton, playersCountLabel, questionTimeButton, questionTimeRow, root, startButton,
+          toolbar);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

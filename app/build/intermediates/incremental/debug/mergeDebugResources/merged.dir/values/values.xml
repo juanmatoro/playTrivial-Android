@@ -2574,6 +2574,7 @@
     <string name="abc_shareactionprovider_share_with">Share with</string>
     <string name="abc_shareactionprovider_share_with_application">Share with <xliff:g example="Mail" id="application_name">%s</xliff:g></string>
     <string name="abc_toolbar_collapse_description">Collapse</string>
+    <string name="accept">Aceptar</string>
     <string name="androidx_startup" translatable="false">androidx.startup</string>
     <string name="app_name">playTrivial</string>
     <string name="appbar_scrolling_view_behavior" translatable="false">com.google.android.material.appbar.AppBarLayout$ScrollingViewBehavior</string>
@@ -2602,12 +2603,14 @@
     <string name="cheese_already_won">Ya tenías el quesito de %s.</string>
     <string name="cheese_won">Has conseguido el quesito de %s.</string>
     <string name="clear_text_end_icon_content_description">Clear text</string>
+    <string name="code_hint">Código</string>
     <string name="continue_button">Continuar</string>
     <string name="continue_game">Continuar partida</string>
     <string name="continue_game_summary">%1$d jugadores · Turno de %2$s</string>
     <string name="correct_answer_was">La respuesta correcta era: %s.</string>
     <string name="correct_count">✓ %d</string>
     <string name="correct_title">¡Correcto! 🎉</string>
+    <string name="create_game">Crear partida</string>
     <string description="Screen reader announcement for when a checkbox is on error. [CHAR LIMIT=NONE]" name="error_a11y_label">
     Error: invalid
   </string>
@@ -2625,9 +2628,14 @@
     <string name="game_title">Trivial</string>
     <string name="hide_bottom_view_on_scroll_behavior" translatable="false">com.google.android.material.behavior.HideBottomViewOnScrollBehavior</string>
     <string description="Content description for an icon that appears in the title area of a dialog" name="icon_content_description">Dialog Icon</string>
+    <string name="invalid_code">Escribe el código de 4 cifras que aparece en el dispositivo que ha creado la partida.</string>
     <string name="item_view_role_description">Tab</string>
+    <string name="join_game">Unirse</string>
+    <string name="join_hint">o únete a una partida con su código</string>
     <string name="keep_playing">Sigue jugando %s.</string>
     <string name="keep_playing_button">Seguir jugando</string>
+    <string name="lobby_players">Jugadores (%1$d/%2$d):</string>
+    <string name="local_network_permission_denied">Para jugar en red hace falta permiso para acceder a la red local. Puedes concederlo en los ajustes de la aplicación.</string>
     <string name="m3_exceed_max_badge_text_suffix" translatable="false"><xliff:g example="Some te" id="part of a long text">%1$s</xliff:g><xliff:g example="…" id="suffix">%2$s</xliff:g></string>
     <string description="Content description for a loading indicator [CHAR LIMIT=NONE]" name="m3_loading_indicator_content_description">
     Loading
@@ -2768,15 +2776,20 @@
     <string name="next_turn">Turno de %s.</string>
     <string name="no_category">Sin categoría</string>
     <string name="no_limit">Sin límite</string>
+    <string name="online_dialog_title">Partida en red</string>
+    <string name="online_title">Jugar en red</string>
+    <string name="online_wifi_hint">Todos los dispositivos deben estar conectados a la misma red Wi‑Fi.</string>
     <string name="password_toggle_content_description">Show password</string>
     <string name="path_password_eye" translatable="false">M12,4.5C7,4.5 2.73,7.61 1,12c1.73,4.39 6,7.5 11,7.5s9.27,-3.11 11,-7.5c-1.73,-4.39 -6,-7.5 -11,-7.5zM12,17c-2.76,0 -5,-2.24 -5,-5s2.24,-5 5,-5 5,2.24 5,5 -2.24,5 -5,5zM12,9c-1.66,0 -3,1.34 -3,3s1.34,3 3,3 3,-1.34 3,-3 -1.34,-3 -3,-3z</string>
     <string name="path_password_eye_mask_strike_through" translatable="false">M2,4.27 L19.73,22 L22.27,19.46 L4.54,1.73 L4.54,1 L23,1 L23,23 L1,23 L1,4.27 Z</string>
     <string name="path_password_eye_mask_visible" translatable="false">M2,4.27 L2,4.27 L4.54,1.73 L4.54,1.73 L4.54,1 L23,1 L23,23 L1,23 L1,4.27 Z</string>
     <string name="path_password_strike_through" translatable="false">M3.27,4.27 L19.74,20.74</string>
     <string name="play_again">Jugar de nuevo</string>
+    <string name="play_online">Jugar en red</string>
     <string name="player_section_header">%1$s · 🧀 %2$d · ✓ %3$d · ✗ %4$d</string>
     <string name="player_won">¡%s ha ganado!</string>
     <string name="player_won_subtitle">Ha conseguido todos los quesitos</string>
+    <string name="player_you">%s (tú)</string>
     <string name="players_decrease">Un jugador menos</string>
     <string name="players_increase">Un jugador más</string>
     <string name="players_many">%d jugadores</string>
@@ -2796,9 +2809,11 @@
     <string name="searchbar_scrolling_view_behavior" translatable="false">
     com.google.android.material.search.SearchBar$ScrollingViewBehavior
   </string>
+    <string name="searching_game">Buscando la partida %s…</string>
     <string description="Content description for the X button to clear text [CHAR_LIMIT=NONE]" name="searchview_clear_text_content_description">Clear text</string>
     <string description="Content description for the navigation button to return to the previous screen [CHAR_LIMIT=NONE]" name="searchview_navigation_content_description">Back</string>
     <string name="seconds_short">%d s</string>
+    <string name="share_code">Comparte el código con los demás jugadores.</string>
     <string description="Title of the side sheet&apos;s accessibility pane that is spoken by TalkBack when the side sheet appears on screen. [CHAR_LIMIT=NONE]" name="side_sheet_accessibility_pane_title">Side Sheet</string>
     <string name="side_sheet_behavior" translatable="false">com.google.android.material.sidesheet.SideSheetBehavior</string>
     <string name="start_game">Empezar partida</string>
@@ -2810,6 +2825,7 @@
     <string name="time_up_title">⏰ ¡Se acabó el tiempo!</string>
     <string name="time_up_winner_subtitle">Gana %1$s con %2$s</string>
     <string name="turn_of">Turno de %s</string>
+    <string name="waiting_for_host">Esperando a que el anfitrión empiece la partida…</string>
     <string name="wrong_count">✗ %d</string>
     <string name="wrong_title">Incorrecto 😢</string>
     <string name="you_won">¡Has ganado!</string>

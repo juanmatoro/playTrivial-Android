@@ -4,7 +4,7 @@
             "outputFile": "com.juanmatoro.playtrivial.app-mergeDebugResources-38:/values-km/values-km.xml",
             "map": [
                 {
-                    "source": "/Users/Mananas/.gradle/caches/9.6.0/transforms/041565d0c0fc8c80495e9be900fb2918/transformed/material-1.14.0/res/values-km/values-km.xml",
+                    "source": "/Users/Mananas/.gradle/caches/9.6.0/transforms/58ef8e5305fcc888c2750b65f047c52e/transformed/material-1.14.0/res/values-km/values-km.xml",
                     "from": {
                         "startLines": "2,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106",
                         "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
@@ -23,24 +23,7 @@
                     }
                 },
                 {
-                    "source": "/Users/Mananas/.gradle/caches/9.6.0/transforms/d65f48cd6294a8c02e4b1fe207440f0b/transformed/core-1.19.1/res/values-km/values-km.xml",
-                    "from": {
-                        "startLines": "2,3,4,5,6,7,8,9",
-                        "startColumns": "4,4,4,4,4,4,4,4",
-                        "startOffsets": "55,150,253,351,451,552,664,776",
-                        "endColumns": "94,102,97,99,100,111,111,100",
-                        "endOffsets": "145,248,346,446,547,659,771,872"
-                    },
-                    "to": {
-                        "startLines": "43,44,45,46,47,48,49,142",
-                        "startColumns": "4,4,4,4,4,4,4,4",
-                        "startOffsets": "3785,3880,3983,4081,4181,4282,4394,11913",
-                        "endColumns": "94,102,97,99,100,111,111,100",
-                        "endOffsets": "3875,3978,4076,4176,4277,4389,4501,12009"
-                    }
-                },
-                {
-                    "source": "/Users/Mananas/.gradle/caches/9.6.0/transforms/a8e286dbf385e2a46e1e1855f38b9c86/transformed/appcompat-1.8.0/res/values-km/values-km.xml",
+                    "source": "/Users/Mananas/.gradle/caches/9.6.0/transforms/ecaabf31889fc3eab9160967af3ab8f2/transformed/appcompat-1.8.0/res/values-km/values-km.xml",
                     "from": {
                         "startLines": "2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29",
                         "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
@@ -54,6 +37,23 @@
                         "startOffsets": "321,423,522,632,719,822,943,1021,1097,1188,1281,1373,1467,1567,1660,1755,1849,1940,2031,2114,2218,2322,2422,2531,2640,2749,2915,11593",
                         "endColumns": "101,98,109,86,102,120,77,75,90,92,91,93,99,92,94,93,90,90,82,103,103,99,108,108,108,165,97,83",
                         "endOffsets": "418,517,627,714,817,938,1016,1092,1183,1276,1368,1462,1562,1655,1750,1844,1935,2026,2109,2213,2317,2417,2526,2635,2744,2910,3008,11672"
+                    }
+                },
+                {
+                    "source": "/Users/Mananas/.gradle/caches/9.6.0/transforms/248220a5680167fc21b753dcacb0bfe9/transformed/core-1.19.1/res/values-km/values-km.xml",
+                    "from": {
+                        "startLines": "2,3,4,5,6,7,8,9",
+                        "startColumns": "4,4,4,4,4,4,4,4",
+                        "startOffsets": "55,150,253,351,451,552,664,776",
+                        "endColumns": "94,102,97,99,100,111,111,100",
+                        "endOffsets": "145,248,346,446,547,659,771,872"
+                    },
+                    "to": {
+                        "startLines": "43,44,45,46,47,48,49,142",
+                        "startColumns": "4,4,4,4,4,4,4,4",
+                        "startOffsets": "3785,3880,3983,4081,4181,4282,4394,11913",
+                        "endColumns": "94,102,97,99,100,111,111,100",
+                        "endOffsets": "3875,3978,4076,4176,4277,4389,4501,12009"
                     }
                 }
             ]

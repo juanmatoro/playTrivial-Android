@@ -4,7 +4,7 @@
             "outputFile": "com.juanmatoro.playtrivial.app-mergeDebugResources-38:/values-land/values-land.xml",
             "map": [
                 {
-                    "source": "/Users/Mananas/.gradle/caches/9.6.0/transforms/041565d0c0fc8c80495e9be900fb2918/transformed/material-1.14.0/res/values-land/values-land.xml",
+                    "source": "/Users/Mananas/.gradle/caches/9.6.0/transforms/58ef8e5305fcc888c2750b65f047c52e/transformed/material-1.14.0/res/values-land/values-land.xml",
                     "from": {
                         "startLines": "2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,22,28,34,46,52",
                         "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
@@ -23,7 +23,7 @@
                     }
                 },
                 {
-                    "source": "/Users/Mananas/.gradle/caches/9.6.0/transforms/a8e286dbf385e2a46e1e1855f38b9c86/transformed/appcompat-1.8.0/res/values-land/values-land.xml",
+                    "source": "/Users/Mananas/.gradle/caches/9.6.0/transforms/ecaabf31889fc3eab9160967af3ab8f2/transformed/appcompat-1.8.0/res/values-land/values-land.xml",
                     "from": {
                         "startLines": "2,3,4",
                         "startColumns": "4,4,4",

@@ -140,6 +140,16 @@
             android:text="@string/start_game"
             app:icon="@drawable/ic_play" />
 
+        <!-- Partida en red local con otros dispositivos -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/onlineButton"
+            style="?attr/materialButtonOutlinedStyle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/play_online"
+            app:icon="@drawable/ic_wifi" />
+
         <!-- Sólo se muestra si hay una partida guardada -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/continueCard"

@@ -21,6 +21,11 @@ class GameStats {
         }
     }
 
+    /** Fija las estadísticas de una categoría (para reconstruirlas desde la partida en red). */
+    fun set(category: Category, stats: CategoryStats) {
+        byCategory[category] = stats
+    }
+
     fun statsFor(category: Category): CategoryStats {
         return byCategory[category] ?: CategoryStats()
     }

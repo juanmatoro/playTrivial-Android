@@ -74,6 +74,7 @@ class PlayersActivity : AppCompatActivity() {
         binding.questionTimeButton.setOnClickListener { showQuestionTimeMenu() }
         binding.startButton.setOnClickListener { startClicked() }
         binding.continueCard.setOnClickListener { continueClicked() }
+        binding.onlineButton.setOnClickListener { onlineClicked() }
     }
 
     override fun onResume() {
@@ -196,6 +197,14 @@ class PlayersActivity : AppCompatActivity() {
     private fun startNewGame() {
         val timeLimit = selectedDuration?.let { it * 60 }
         startGame(Player.randomPlayers(playersCount), currentPlayerIndex = 0, timeLimit, remainingSeconds = timeLimit, selectedQuestionTime)
+    }
+
+    /** Partida en red: los tiempos elegidos se aplican si este dispositivo crea la partida. */
+    private fun onlineClicked() {
+        val intent = Intent(this, OnlineActivity::class.java)
+            .putExtra(OnlineActivity.EXTRA_TIME_LIMIT, selectedDuration?.let { it * 60 } ?: -1)
+            .putExtra(OnlineActivity.EXTRA_QUESTION_TIME_LIMIT, selectedQuestionTime ?: -1)
+        startActivity(intent)
     }
 
     private fun continueClicked() {

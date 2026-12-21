@@ -1,6 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <!-- Partida en red local: sockets TCP y descubrimiento por mDNS (NSD).
+         INTERNET, ACCESS_WIFI_STATE y CHANGE_WIFI_MULTICAST_STATE son permisos
+         "normales": se conceden al instalar, sin preguntar. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+    <!-- Desde Android 17 (API 37) la red local está protegida: sin este permiso de
+         ejecución NsdManager lanza SecurityException y los sockets a la LAN fallan.
+         Se pide al crear o unirse a una partida. -->
+    <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -29,6 +40,13 @@
             android:name=".ui.GameActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize"
             android:exported="false" />
+
+        <!-- Sala de la partida en red (crear o unirse) -->
+        <activity
+            android:name=".ui.OnlineActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
 
         <activity
             android:name=".ui.VictoryActivity"

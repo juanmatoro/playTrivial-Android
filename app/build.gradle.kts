@@ -1,5 +1,6 @@
 plugins {
     alias(libs.plugins.android.application)
+    alias(libs.plugins.kotlin.serialization)
 }
 
 android {
@@ -46,6 +47,10 @@ dependencies {
     implementation(libs.androidx.recyclerview)
     // lifecycleScope: corrutinas ligadas al ciclo de vida de la Activity (para el reloj de la partida)
     implementation(libs.androidx.lifecycle.runtime.ktx)
+
+    // kotlinx.serialization y corrutinas: mensajes JSON y red de la partida online
+    implementation(libs.kotlinx.serialization.json)
+    implementation(libs.kotlinx.coroutines.android)
 
     // Gson: convierte los modelos a JSON y viceversa (el equivalente a Codable en iOS).
     implementation(libs.gson)
