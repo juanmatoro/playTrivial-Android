@@ -12,7 +12,9 @@ data class SavedGame(
     val timeLimit: Int? = null,
     val remainingSeconds: Int? = null,
     // Límite de tiempo para responder cada pregunta, en segundos (null = sin límite)
-    val questionTimeLimit: Int? = null
+    val questionTimeLimit: Int? = null,
+    // Preguntas que ya le han salido a cada jugador (por nombre), para no repetirlas
+    val askedQuestions: Map<String, List<String>>? = null
 ) {
     val currentPlayer: Player
         get() = players[currentPlayerIndex]
@@ -54,4 +56,13 @@ object GameStorage {
 
     fun decodePlayers(json: String): List<Player> =
         gson.fromJson(json, Array<Player>::class.java).toList()
+
+    // El historial de preguntas también viaja entre pantallas como JSON
+    fun encodeAskedQuestions(asked: Map<String, List<String>>): String = gson.toJson(asked)
+
+    @Suppress("UNCHECKED_CAST")
+    fun decodeAskedQuestions(json: String?): Map<String, List<String>> {
+        if (json.isNullOrBlank()) return emptyMap()
+        return runCatching { gson.fromJson(json, Map::class.java) as Map<String, List<String>> }.getOrDefault(emptyMap())
+    }
 }

@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.juanmatoro.playtrivial.net.NetworkMessageTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-21T11:44:21.732Z" hostname="iMac-A-KTHLQW6P4K" time="0.008">
+<testsuite name="com.juanmatoro.playtrivial.net.NetworkMessageTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-21T12:53:20.637Z" hostname="iMac-A-KTHLQW6P4K" time="0.009">
   <properties/>
   <testcase name="convierte un jugador a estado de red y de vuelta" classname="com.juanmatoro.playtrivial.net.NetworkMessageTest" time="0.001"/>
   <testcase name="los mensajes simples solo llevan los campos que usan" classname="com.juanmatoro.playtrivial.net.NetworkMessageTest" time="0.0"/>
   <testcase name="decodifica el snapshot de ejemplo y lo vuelve a codificar con las mismas claves" classname="com.juanmatoro.playtrivial.net.NetworkMessageTest" time="0.006"/>
   <testcase name="al recibir es tolerante con booleanos ausentes y claves desconocidas" classname="com.juanmatoro.playtrivial.net.NetworkMessageTest" time="0.001"/>
-  <testcase name="los booleanos obligatorios se envian aunque sean false" classname="com.juanmatoro.playtrivial.net.NetworkMessageTest" time="0.0"/>
+  <testcase name="los booleanos obligatorios se envian aunque sean false" classname="com.juanmatoro.playtrivial.net.NetworkMessageTest" time="0.001"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

@@ -106,11 +106,22 @@ object TrivialRepository {
         return Category.entries.random()
     }
 
-    /** Devuelve una pregunta aleatoria de la categoría indicada. */
-    fun randomQuestion(category: Category): Question {
-        val categoryQuestions = questions.filter { question ->
+    /** Todas las preguntas de una categoría. */
+    fun questions(category: Category): List<Question> {
+        return questions.filter { question ->
             question.category == category
         }
-        return categoryQuestions.random()
+    }
+
+    /**
+     * Devuelve una pregunta aleatoria de la categoría indicada, evitando las que ya han salido.
+     * Si ya han salido todas las de la categoría, se elige entre todas.
+     */
+    fun randomQuestion(category: Category, excluding: Set<String> = emptySet()): Question {
+        val categoryQuestions = questions(category)
+        val notAsked = categoryQuestions.filter { question ->
+            question.text !in excluding
+        }
+        return notAsked.ifEmpty { categoryQuestions }.random()
     }
 }

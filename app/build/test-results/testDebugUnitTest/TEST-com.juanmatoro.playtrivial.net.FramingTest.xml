@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.juanmatoro.playtrivial.net.FramingTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-21T11:44:21.670Z" hostname="iMac-A-KTHLQW6P4K" time="0.02">
+<testsuite name="com.juanmatoro.playtrivial.net.FramingTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-21T12:53:20.601Z" hostname="iMac-A-KTHLQW6P4K" time="0.003">
   <properties/>
-  <testcase name="el prefijo de 4 bytes cuenta bytes UTF-8, no caracteres" classname="com.juanmatoro.playtrivial.net.FramingTest" time="0.007"/>
+  <testcase name="el prefijo de 4 bytes cuenta bytes UTF-8, no caracteres" classname="com.juanmatoro.playtrivial.net.FramingTest" time="0.001"/>
   <testcase name="un mensaje cortado a medias es un error, no un mensaje vacio" classname="com.juanmatoro.playtrivial.net.FramingTest" time="0.001"/>
-  <testcase name="escribe y lee varios mensajes seguidos del mismo flujo" classname="com.juanmatoro.playtrivial.net.FramingTest" time="0.005"/>
+  <testcase name="escribe y lee varios mensajes seguidos del mismo flujo" classname="com.juanmatoro.playtrivial.net.FramingTest" time="0.0"/>
   <testcase name="rechaza longitudes fuera de rango" classname="com.juanmatoro.playtrivial.net.FramingTest" time="0.001"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>

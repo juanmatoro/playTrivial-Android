@@ -1,5 +1,6 @@
 package com.juanmatoro.playtrivial.net
 
+import com.juanmatoro.playtrivial.data.AskedQuestions
 import com.juanmatoro.playtrivial.data.Player
 import com.juanmatoro.playtrivial.data.Question
 import com.juanmatoro.playtrivial.data.TrivialRepository
@@ -44,6 +45,8 @@ class HostGame(
 
     private var lastAnswerWasCorrect = false
     private var timerJob: Job? = null
+    // Preguntas que ya le han salido a cada jugador, para no repetírselas
+    private val askedQuestions = AskedQuestions()
 
     val currentPlayer: Player
         get() = players[currentPlayerIndex]
@@ -95,7 +98,7 @@ class HostGame(
 
     private fun rollDice() {
         val category = TrivialRepository.randomCategory()
-        currentQuestion = TrivialRepository.randomQuestion(category)
+        currentQuestion = askedQuestions.next(currentPlayer.name, category)
         selectedAnswer = null
         resultMessage = null
         // Empieza la cuenta atrás para responder

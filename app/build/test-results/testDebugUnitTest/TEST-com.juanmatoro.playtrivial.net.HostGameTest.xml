@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.juanmatoro.playtrivial.net.HostGameTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-21T11:44:21.693Z" hostname="iMac-A-KTHLQW6P4K" time="0.037">
+<testsuite name="com.juanmatoro.playtrivial.net.HostGameTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-21T12:53:20.605Z" hostname="iMac-A-KTHLQW6P4K" time="0.031">
   <properties/>
-  <testcase name="victoria con los 6 quesitos al pulsar continuar" classname="com.juanmatoro.playtrivial.net.HostGameTest" time="0.011"/>
+  <testcase name="victoria con los 6 quesitos al pulsar continuar" classname="com.juanmatoro.playtrivial.net.HostGameTest" time="0.005"/>
   <testcase name="los desconectados se saltan y si era su turno se borra la pregunta" classname="com.juanmatoro.playtrivial.net.HostGameTest" time="0.0"/>
   <testcase name="solo el jugador en turno puede actuar y solo en la fase adecuada" classname="com.juanmatoro.playtrivial.net.HostGameTest" time="0.0"/>
-  <testcase name="acierto suma quesito y mantiene el turno, fallo pasa el turno" classname="com.juanmatoro.playtrivial.net.HostGameTest" time="0.001"/>
+  <testcase name="acierto suma quesito y mantiene el turno, fallo pasa el turno" classname="com.juanmatoro.playtrivial.net.HostGameTest" time="0.0"/>
   <testcase name="el snapshot solo lleva questionRemainingSeconds con pregunta pendiente" classname="com.juanmatoro.playtrivial.net.HostGameTest" time="0.024"/>
   <testcase name="tiempo de pregunta agotado cuenta como fallo con selectedAnswer -1" classname="com.juanmatoro.playtrivial.net.HostGameTest" time="0.0"/>
-  <testcase name="el primer snapshot marca el inicio sin pregunta y con el anfitrion en turno" classname="com.juanmatoro.playtrivial.net.HostGameTest" time="0.001"/>
+  <testcase name="el primer snapshot marca el inicio sin pregunta y con el anfitrion en turno" classname="com.juanmatoro.playtrivial.net.HostGameTest" time="0.0"/>
   <testcase name="tiempo de partida agotado con pregunta deja responder y termina al continuar" classname="com.juanmatoro.playtrivial.net.HostGameTest" time="0.0"/>
   <testcase name="tiempo de partida agotado sin pregunta termina en el acto" classname="com.juanmatoro.playtrivial.net.HostGameTest" time="0.0"/>
   <testcase name="repetir categoria avisa de que ya tenia el quesito" classname="com.juanmatoro.playtrivial.net.HostGameTest" time="0.0"/>

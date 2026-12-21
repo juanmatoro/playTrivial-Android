@@ -23,6 +23,7 @@ import kotlinx.coroutines.launch
 import com.google.android.material.color.MaterialColors
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.juanmatoro.playtrivial.R
+import com.juanmatoro.playtrivial.data.AskedQuestions
 import com.juanmatoro.playtrivial.data.Category
 import com.juanmatoro.playtrivial.data.GameStorage
 import com.juanmatoro.playtrivial.data.Player
@@ -40,6 +41,7 @@ class GameActivity : AppCompatActivity() {
         const val EXTRA_TIME_LIMIT = "timeLimit"
         const val EXTRA_REMAINING_SECONDS = "remainingSeconds"
         const val EXTRA_QUESTION_TIME_LIMIT = "questionTimeLimit"
+        const val EXTRA_ASKED_QUESTIONS = "askedQuestions"
     }
 
     private lateinit var binding: ActivityGameBinding
@@ -49,6 +51,9 @@ class GameActivity : AppCompatActivity() {
     private var currentPlayerIndex = 0
     private var currentQuestion: Question? = null
     private var selectedAnswer: Int? = null
+
+    // Preguntas que ya le han salido a cada jugador, para no repetírselas
+    private var askedQuestions = AskedQuestions()
 
     // Límite de tiempo de la partida en segundos (null = sin límite)
     private var timeLimit: Int? = null
@@ -114,6 +119,7 @@ class GameActivity : AppCompatActivity() {
         timeLimit = intent.getIntExtra(EXTRA_TIME_LIMIT, -1).takeIf { it >= 0 }
         remainingSeconds = intent.getIntExtra(EXTRA_REMAINING_SECONDS, -1).takeIf { it >= 0 }
         questionTimeLimit = intent.getIntExtra(EXTRA_QUESTION_TIME_LIMIT, -1).takeIf { it >= 0 }
+        askedQuestions = AskedQuestions(GameStorage.decodeAskedQuestions(intent.getStringExtra(EXTRA_ASKED_QUESTIONS)))
 
         startTurn()
         updateTimerLabel()
@@ -149,6 +155,7 @@ class GameActivity : AppCompatActivity() {
             Player(name = player.name)
         }
         currentPlayerIndex = 0
+        askedQuestions.clear()
         remainingSeconds = timeLimit
         isTimeUp = false
         startTurn()
@@ -196,7 +203,7 @@ class GameActivity : AppCompatActivity() {
 
     private fun rollDiceClicked() {
         val category = TrivialRepository.randomCategory()
-        val question = TrivialRepository.randomQuestion(category)
+        val question = askedQuestions.next(currentPlayer.name, category)
         currentQuestion = question
         selectedAnswer = null
 
@@ -328,7 +335,10 @@ class GameActivity : AppCompatActivity() {
             }
         if (canSave) {
             builder.setPositiveButton(R.string.save_and_exit) { _, _ ->
-                GameStorage.save(this, SavedGame(players, currentPlayerIndex, timeLimit, remainingSeconds, questionTimeLimit))
+                GameStorage.save(
+                    this,
+                    SavedGame(players, currentPlayerIndex, timeLimit, remainingSeconds, questionTimeLimit, askedQuestions.toMap())
+                )
                 finish()
             }
         }

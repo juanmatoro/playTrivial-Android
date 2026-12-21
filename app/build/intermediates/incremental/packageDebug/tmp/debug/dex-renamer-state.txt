@@ -1,4 +1,4 @@
-#Mon Dec 21 13:31:50 CET 2026
+#Mon Dec 21 13:53:19 CET 2026
 base.0=/Users/Mananas/Develops/playTrivial-Android/app/build/intermediates/dex/debug/mergeExtDexDebug/classes.dex
 base.1=/Users/Mananas/Develops/playTrivial-Android/app/build/intermediates/dex/debug/mergeProjectDexDebug/0/classes.dex
 base.2=/Users/Mananas/Develops/playTrivial-Android/app/build/intermediates/dex/debug/mergeProjectDexDebug/10/classes.dex

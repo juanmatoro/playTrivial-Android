@@ -351,6 +351,31 @@ Las categorías viajan siempre como su `id` entero (0 Geografía … 5 Deportes)
 
 **Cómo probarlo.** Hacen falta dos dispositivos en la misma Wi‑Fi sin «aislamiento de clientes» (las redes de invitados suelen bloquear mDNS). Un emulador de Android puede **unirse** a una partida del simulador de iOS o de otro dispositivo de la red del Mac, pero **no puede hacer de anfitrión**: anuncia su dirección NAT interna (10.0.2.x), que nadie más alcanza. Para probar Android como anfitrión usa un móvil físico en la misma Wi‑Fi que el Mac. En un dispositivo: **Jugar en red ▸ Crear partida**; en el otro, escribe el código y pulsa **Unirse**. Los tests unitarios (`./gradlew testDebugUnitTest`) comprueban el snapshot de ejemplo del protocolo, el framing con emoji y la lógica del anfitrión.
 
+### Paso 16 · No repetir preguntas a un mismo jugador
+
+Para que a nadie le salga dos veces la misma pregunta, la clase `AskedQuestions` guarda el historial de preguntas de cada jugador (por nombre). La usan tanto `GameActivity` como `HostGame`, así que en la partida en red funciona igual y no cambia el protocolo: las preguntas las elige el anfitrión.
+
+Al tirar el dado, `next(playerName, category)` elige solo entre las preguntas de la categoría que ese jugador todavía no ha visto. Cuando ya le han salido todas las de esa categoría, se borran de su historial y empieza un ciclo nuevo:
+
+```kotlin
+fun next(playerName: String, category: Category): Question {
+    val asked = byPlayer.getOrPut(playerName) { mutableSetOf() }
+    // Si ya le han salido todas las de la categoría, empieza de nuevo con ellas
+    val categoryTexts = TrivialRepository.questions(category).map { it.text }
+    if (asked.containsAll(categoryTexts)) {
+        asked.removeAll(categoryTexts.toSet())
+    }
+    val question = TrivialRepository.randomQuestion(category, excluding = asked)
+    asked.add(question.text)
+    return question
+}
+```
+
+- `TrivialRepository.randomQuestion(category, excluding)` recibe las preguntas que hay que evitar.
+- El historial se guarda con la partida (`askedQuestions` en `SavedGame`). Es opcional, así que las partidas guardadas antes de este cambio se siguen pudiendo cargar.
+- Dos jugadores distintos sí pueden recibir la misma pregunta: lo que se evita es que se le repita **al mismo jugador**.
+- El test `AskedQuestionsTest` comprueba que 14 tiradas seguidas en la misma categoría dan 7 preguntas distintas y luego otras 7 distintas.
+
 ---
 
 ## Cómo jugar
@@ -366,7 +391,6 @@ Las categorías viajan siempre como su `id` entero (0 Geografía … 5 Deportes)
 
 ## Próximos pasos
 
-- Evitar que a un mismo jugador se le repita una pregunta dentro de la misma partida (en local y en red).
 - Guardar un histórico de partidas.
 - Guardar automáticamente después de cada respuesta.
 - Permitir escribir el nombre de cada jugador.

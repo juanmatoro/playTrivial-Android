@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.juanmatoro.playtrivial.data.AskedQuestionsTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-21T12:53:20.585Z" hostname="iMac-A-KTHLQW6P4K" time="0.015">
+  <properties/>
+  <testcase name="el historial es por jugador y se guarda y recupera" classname="com.juanmatoro.playtrivial.data.AskedQuestionsTest" time="0.013"/>
+  <testcase name="no repite preguntas al mismo jugador hasta agotar la categoria, y luego vuelve a empezar" classname="com.juanmatoro.playtrivial.data.AskedQuestionsTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

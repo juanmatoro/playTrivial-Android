@@ -214,7 +214,7 @@ class PlayersActivity : AppCompatActivity() {
 
     private fun continueClicked() {
         val game = savedGame ?: return
-        startGame(game.players, game.currentPlayerIndex, game.timeLimit, game.remainingSeconds, game.questionTimeLimit)
+        startGame(game.players, game.currentPlayerIndex, game.timeLimit, game.remainingSeconds, game.questionTimeLimit, game.askedQuestions)
     }
 
     private fun startGame(
@@ -222,7 +222,8 @@ class PlayersActivity : AppCompatActivity() {
         currentPlayerIndex: Int,
         timeLimit: Int?,
         remainingSeconds: Int?,
-        questionTimeLimit: Int?
+        questionTimeLimit: Int?,
+        askedQuestions: Map<String, List<String>>? = null
     ) {
         val intent = Intent(this, GameActivity::class.java)
             .putExtra(GameActivity.EXTRA_PLAYERS, GameStorage.encodePlayers(players))
@@ -231,6 +232,7 @@ class PlayersActivity : AppCompatActivity() {
             .putExtra(GameActivity.EXTRA_TIME_LIMIT, timeLimit ?: -1)
             .putExtra(GameActivity.EXTRA_REMAINING_SECONDS, remainingSeconds ?: -1)
             .putExtra(GameActivity.EXTRA_QUESTION_TIME_LIMIT, questionTimeLimit ?: -1)
+            .putExtra(GameActivity.EXTRA_ASKED_QUESTIONS, GameStorage.encodeAskedQuestions(askedQuestions.orEmpty()))
         startActivity(intent)
     }
 }
