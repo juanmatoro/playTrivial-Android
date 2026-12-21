@@ -17,7 +17,4 @@
 
     <!-- Borde de las tarjetas -->
     <color name="card_stroke">#FFBDBDBD</color>
-
-    <!-- Icono de la app -->
-    <color name="ic_launcher_background">#FF007AFF</color>
 </resources>

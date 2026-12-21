@@ -10,7 +10,6 @@
     <color name="category_history">#FFFFCC00</color>
     <color name="category_science">#FF34C759</color>
     <color name="category_sports">#FFFF9500</color>
-    <color name="ic_launcher_background">#FF007AFF</color>
     <color name="white">#FFFFFFFF</color>
     <dimen name="card_corner_radius">16dp</dimen>
     <dimen name="cheese_size">40dp</dimen>

@@ -4,48 +4,24 @@
         "source": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-main-42:/mipmap-anydpi/ic_launcher_round.xml"
     },
     {
-        "merged": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-debug-40:/drawable_ic_arrow_back.xml.flat",
-        "source": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-main-42:/drawable/ic_arrow_back.xml"
+        "merged": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-debug-40:/mipmap-xxhdpi_ic_launcher_foreground.png.flat",
+        "source": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-main-42:/mipmap-xxhdpi/ic_launcher_foreground.png"
     },
     {
         "merged": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-debug-40:/drawable_ic_dice.xml.flat",
         "source": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-main-42:/drawable/ic_dice.xml"
     },
     {
-        "merged": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-debug-40:/drawable_ic_columns.xml.flat",
-        "source": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-main-42:/drawable/ic_columns.xml"
-    },
-    {
-        "merged": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-debug-40:/menu_menu_game.xml.flat",
-        "source": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-main-42:/menu/menu_game.xml"
-    },
-    {
-        "merged": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-debug-40:/drawable_ic_home.xml.flat",
-        "source": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-main-42:/drawable/ic_home.xml"
-    },
-    {
-        "merged": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-debug-40:/layout_item_category_stats.xml.flat",
-        "source": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-main-42:/layout/item_category_stats.xml"
-    },
-    {
         "merged": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-debug-40:/drawable_ic_add.xml.flat",
         "source": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-main-42:/drawable/ic_add.xml"
     },
     {
+        "merged": "com.juanmatoro.playtrivial.app-debug-40:/mipmap-xxhdpi_ic_launcher_foreground.png.flat",
+        "source": "com.juanmatoro.playtrivial.app-main-42:/mipmap-xxhdpi/ic_launcher_foreground.png"
+    },
+    {
         "merged": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-debug-40:/drawable_ic_film.xml.flat",
         "source": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-main-42:/drawable/ic_film.xml"
-    },
-    {
-        "merged": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-debug-40:/drawable_ic_wifi.xml.flat",
-        "source": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-main-42:/drawable/ic_wifi.xml"
-    },
-    {
-        "merged": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-debug-40:/drawable_ic_palette.xml.flat",
-        "source": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-main-42:/drawable/ic_palette.xml"
-    },
-    {
-        "merged": "com.juanmatoro.playtrivial.app-debug-40:/layout_activity_online_game.xml.flat",
-        "source": "com.juanmatoro.playtrivial.app-main-42:/layout/activity_online_game.xml"
     },
     {
         "merged": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-debug-40:/drawable_ic_replay.xml.flat",
@@ -56,20 +32,12 @@
         "source": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-main-42:/xml/data_extraction_rules.xml"
     },
     {
-        "merged": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-debug-40:/drawable_ic_globe.xml.flat",
-        "source": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-main-42:/drawable/ic_globe.xml"
+        "merged": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-debug-40:/mipmap-xxhdpi_ic_launcher_background.png.flat",
+        "source": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-main-42:/mipmap-xxhdpi/ic_launcher_background.png"
     },
     {
-        "merged": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-debug-40:/drawable_ic_soccer_ball.xml.flat",
-        "source": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-main-42:/drawable/ic_soccer_ball.xml"
-    },
-    {
-        "merged": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-debug-40:/drawable_ic_play.xml.flat",
-        "source": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-main-42:/drawable/ic_play.xml"
-    },
-    {
-        "merged": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-debug-40:/drawable_ic_remove.xml.flat",
-        "source": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-main-42:/drawable/ic_remove.xml"
+        "merged": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-debug-40:/mipmap-mdpi_ic_launcher_background.png.flat",
+        "source": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-main-42:/mipmap-mdpi/ic_launcher_background.png"
     },
     {
         "merged": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-debug-40:/drawable_ic_arrow_circle_right.xml.flat",
@@ -80,8 +48,124 @@
         "source": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-main-42:/drawable/ic_exit.xml"
     },
     {
+        "merged": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-debug-40:/mipmap-hdpi_ic_launcher_background.png.flat",
+        "source": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-main-42:/mipmap-hdpi/ic_launcher_background.png"
+    },
+    {
+        "merged": "com.juanmatoro.playtrivial.app-debug-40:/mipmap-xhdpi_ic_launcher_foreground.png.flat",
+        "source": "com.juanmatoro.playtrivial.app-main-42:/mipmap-xhdpi/ic_launcher_foreground.png"
+    },
+    {
+        "merged": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-debug-40:/mipmap-xxxhdpi_ic_launcher_background.png.flat",
+        "source": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-main-42:/mipmap-xxxhdpi/ic_launcher_background.png"
+    },
+    {
+        "merged": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-debug-40:/drawable_ic_leaf.xml.flat",
+        "source": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-main-42:/drawable/ic_leaf.xml"
+    },
+    {
+        "merged": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-debug-40:/drawable_ic_players.xml.flat",
+        "source": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-main-42:/drawable/ic_players.xml"
+    },
+    {
+        "merged": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-debug-40:/drawable_ic_launcher_foreground.xml.flat",
+        "source": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-main-42:/drawable/ic_launcher_foreground.xml"
+    },
+    {
+        "merged": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-debug-40:/layout_item_answer.xml.flat",
+        "source": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-main-42:/layout/item_answer.xml"
+    },
+    {
+        "merged": "com.juanmatoro.playtrivial.app-debug-40:/mipmap-mdpi_ic_launcher_foreground.png.flat",
+        "source": "com.juanmatoro.playtrivial.app-main-42:/mipmap-mdpi/ic_launcher_foreground.png"
+    },
+    {
+        "merged": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-debug-40:/drawable_ic_trophy.xml.flat",
+        "source": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-main-42:/drawable/ic_trophy.xml"
+    },
+    {
+        "merged": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-debug-40:/drawable_ic_question_mark.xml.flat",
+        "source": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-main-42:/drawable/ic_question_mark.xml"
+    },
+    {
+        "merged": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-debug-40:/drawable_ic_arrow_back.xml.flat",
+        "source": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-main-42:/drawable/ic_arrow_back.xml"
+    },
+    {
+        "merged": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-debug-40:/drawable_ic_home.xml.flat",
+        "source": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-main-42:/drawable/ic_home.xml"
+    },
+    {
+        "merged": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-debug-40:/menu_menu_game.xml.flat",
+        "source": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-main-42:/menu/menu_game.xml"
+    },
+    {
+        "merged": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-debug-40:/drawable_ic_columns.xml.flat",
+        "source": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-main-42:/drawable/ic_columns.xml"
+    },
+    {
+        "merged": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-debug-40:/layout_item_category_stats.xml.flat",
+        "source": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-main-42:/layout/item_category_stats.xml"
+    },
+    {
+        "merged": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-debug-40:/drawable-nodpi_logo.png.flat",
+        "source": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-main-42:/drawable-nodpi/logo.png"
+    },
+    {
+        "merged": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-debug-40:/layout_activity_online_game.xml.flat",
+        "source": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-main-42:/layout/activity_online_game.xml"
+    },
+    {
+        "merged": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-debug-40:/drawable_ic_wifi.xml.flat",
+        "source": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-main-42:/drawable/ic_wifi.xml"
+    },
+    {
+        "merged": "com.juanmatoro.playtrivial.app-debug-40:/mipmap-xxxhdpi_ic_launcher_foreground.png.flat",
+        "source": "com.juanmatoro.playtrivial.app-main-42:/mipmap-xxxhdpi/ic_launcher_foreground.png"
+    },
+    {
+        "merged": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-debug-40:/drawable_ic_palette.xml.flat",
+        "source": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-main-42:/drawable/ic_palette.xml"
+    },
+    {
+        "merged": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-debug-40:/drawable_ic_soccer_ball.xml.flat",
+        "source": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-main-42:/drawable/ic_soccer_ball.xml"
+    },
+    {
+        "merged": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-debug-40:/drawable_ic_globe.xml.flat",
+        "source": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-main-42:/drawable/ic_globe.xml"
+    },
+    {
+        "merged": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-debug-40:/mipmap-xhdpi_ic_launcher_foreground.png.flat",
+        "source": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-main-42:/mipmap-xhdpi/ic_launcher_foreground.png"
+    },
+    {
+        "merged": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-debug-40:/mipmap-mdpi_ic_launcher_foreground.png.flat",
+        "source": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-main-42:/mipmap-mdpi/ic_launcher_foreground.png"
+    },
+    {
+        "merged": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-debug-40:/mipmap-xhdpi_ic_launcher_background.png.flat",
+        "source": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-main-42:/mipmap-xhdpi/ic_launcher_background.png"
+    },
+    {
+        "merged": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-debug-40:/drawable_ic_play.xml.flat",
+        "source": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-main-42:/drawable/ic_play.xml"
+    },
+    {
+        "merged": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-debug-40:/drawable_ic_remove.xml.flat",
+        "source": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-main-42:/drawable/ic_remove.xml"
+    },
+    {
+        "merged": "com.juanmatoro.playtrivial.app-debug-40:/mipmap-hdpi_ic_launcher_foreground.png.flat",
+        "source": "com.juanmatoro.playtrivial.app-main-42:/mipmap-hdpi/ic_launcher_foreground.png"
+    },
+    {
         "merged": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-debug-40:/mipmap-anydpi_ic_launcher.xml.flat",
         "source": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-main-42:/mipmap-anydpi/ic_launcher.xml"
+    },
+    {
+        "merged": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-debug-40:/mipmap-hdpi_ic_launcher_foreground.png.flat",
+        "source": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-main-42:/mipmap-hdpi/ic_launcher_foreground.png"
     },
     {
         "merged": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-debug-40:/layout_activity_victory.xml.flat",
@@ -100,18 +184,6 @@
         "source": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-main-42:/layout/activity_online.xml"
     },
     {
-        "merged": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-debug-40:/drawable_ic_leaf.xml.flat",
-        "source": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-main-42:/drawable/ic_leaf.xml"
-    },
-    {
-        "merged": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-debug-40:/drawable_ic_launcher_foreground.xml.flat",
-        "source": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-main-42:/drawable/ic_launcher_foreground.xml"
-    },
-    {
-        "merged": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-debug-40:/drawable_ic_players.xml.flat",
-        "source": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-main-42:/drawable/ic_players.xml"
-    },
-    {
         "merged": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-debug-40:/layout_item_player_header.xml.flat",
         "source": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-main-42:/layout/item_player_header.xml"
     },
@@ -124,19 +196,11 @@
         "source": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-main-42:/drawable/ic_person_add.xml"
     },
     {
-        "merged": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-debug-40:/layout_item_answer.xml.flat",
-        "source": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-main-42:/layout/item_answer.xml"
-    },
-    {
-        "merged": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-debug-40:/drawable_ic_trophy.xml.flat",
-        "source": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-main-42:/drawable/ic_trophy.xml"
+        "merged": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-debug-40:/mipmap-xxxhdpi_ic_launcher_foreground.png.flat",
+        "source": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-main-42:/mipmap-xxxhdpi/ic_launcher_foreground.png"
     },
     {
         "merged": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-debug-40:/layout_activity_game.xml.flat",
         "source": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-main-42:/layout/activity_game.xml"
-    },
-    {
-        "merged": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-debug-40:/drawable_ic_question_mark.xml.flat",
-        "source": "/Users/Mananas/.gradle/daemon/9.6.0/com.juanmatoro.playtrivial.app-main-42:/drawable/ic_question_mark.xml"
     }
 ]

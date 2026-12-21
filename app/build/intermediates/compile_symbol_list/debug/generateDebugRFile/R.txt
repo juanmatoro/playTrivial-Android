@@ -8,7 +8,6 @@ int color category_geography 0x0
 int color category_history 0x0
 int color category_science 0x0
 int color category_sports 0x0
-int color ic_launcher_background 0x0
 int color white 0x0
 int dimen card_corner_radius 0x0
 int dimen cheese_size 0x0
@@ -23,7 +22,6 @@ int drawable ic_exit 0x0
 int drawable ic_film 0x0
 int drawable ic_globe 0x0
 int drawable ic_home 0x0
-int drawable ic_launcher_foreground 0x0
 int drawable ic_leaf 0x0
 int drawable ic_palette 0x0
 int drawable ic_person_add 0x0
@@ -35,6 +33,7 @@ int drawable ic_replay 0x0
 int drawable ic_soccer_ball 0x0
 int drawable ic_trophy 0x0
 int drawable ic_wifi 0x0
+int drawable logo 0x0
 int id actionButton 0x0
 int id action_exit 0x0
 int id answerLabel 0x0
@@ -96,6 +95,8 @@ int layout item_category_stats 0x0
 int layout item_player_header 0x0
 int menu menu_game 0x0
 int mipmap ic_launcher 0x0
+int mipmap ic_launcher_background 0x0
+int mipmap ic_launcher_foreground 0x0
 int mipmap ic_launcher_round 0x0
 int string accept 0x0
 int string app_name 0x0

@@ -68,6 +68,8 @@ app/src/main/
     ├── layout/                    // Las tres pantallas y las filas de las listas
     ├── menu/                      // Acción «Salir» de la barra del juego
     ├── drawable/                  // Iconos de Material (dado, categorías, trofeo…)
+    ├── drawable-nodpi/logo.png    // Logo de la app (el mismo que en iOS), en la pantalla inicial
+    ├── mipmap-*/                  // Icono adaptativo: fondo azul marino + dibujo del icono de iOS
     └── values/                    // Textos, colores, tema y medidas
 ```
 
