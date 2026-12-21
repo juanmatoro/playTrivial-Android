@@ -1,6 +1,8 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.serialization)
+    // Lee app/google-services.json (configuración del proyecto de Firebase)
+    alias(libs.plugins.google.services)
 }
 
 android {
@@ -51,6 +53,11 @@ dependencies {
     // kotlinx.serialization y corrutinas: mensajes JSON y red de la partida online
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.kotlinx.coroutines.android)
+
+    // Firebase: partidas por internet (usuario anónimo + Realtime Database)
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.auth)
+    implementation(libs.firebase.database)
 
     // Gson: convierte los modelos a JSON y viceversa (el equivalente a Codable en iOS).
     implementation(libs.gson)

@@ -78,6 +78,9 @@ class OnlineActivity : AppCompatActivity() {
         binding.createButton.setOnClickListener { withLocalNetworkPermission { createClicked() } }
         binding.joinButton.setOnClickListener { withLocalNetworkPermission { joinClicked() } }
         binding.startButton.setOnClickListener { startClicked() }
+        binding.modeToggle.addOnButtonCheckedListener { _, _, isChecked ->
+            if (isChecked) resetLobby()
+        }
         binding.codeInput.setOnEditorActionListener { _, actionId, _ ->
             if (actionId == EditorInfo.IME_ACTION_GO) {
                 withLocalNetworkPermission { joinClicked() }
@@ -102,19 +105,28 @@ class OnlineActivity : AppCompatActivity() {
         observeJob?.cancel()
         observeJob = null
         session = null
+        setModeEnabled(true)
         binding.createButton.isEnabled = true
         binding.joinButton.isEnabled = true
         binding.codeLayout.isEnabled = true
         binding.codeLabel.isVisible = false
         binding.startButton.isVisible = false
-        binding.statusLabel.text = getString(R.string.online_wifi_hint)
+        binding.statusLabel.text = getString(if (isInternet) R.string.online_internet_hint else R.string.online_wifi_hint)
+    }
+
+    private val isInternet: Boolean
+        get() = binding.modeToggle.checkedButtonId == R.id.internetModeButton
+
+    private fun setModeEnabled(enabled: Boolean) {
+        binding.wifiModeButton.isEnabled = enabled
+        binding.internetModeButton.isEnabled = enabled
     }
 
     // MARK: - Permiso de red local
 
-    /** Ejecuta la acción si hay permiso de red local; si no, lo pide primero (Android 17+). */
+    /** Ejecuta la acción si hay permiso de red local; si no, lo pide primero (Android 17+). Por internet no hace falta. */
     private fun withLocalNetworkPermission(action: () -> Unit) {
-        if (Build.VERSION.SDK_INT < 37) {
+        if (Build.VERSION.SDK_INT < 37 || isInternet) {
             action()
             return
         }
@@ -129,23 +141,22 @@ class OnlineActivity : AppCompatActivity() {
     // MARK: - Acciones
 
     private fun createClicked() {
-        val session = OnlineSession.host(this)
+        val session = OnlineSession.host(this, isInternet)
         configure(session)
-        binding.codeLabel.text = session.code
-        binding.codeLabel.isVisible = true
-        binding.startButton.isVisible = true
+        // Por internet, el código llega cuando se ha creado la sala (ver updateLobby)
+        binding.statusLabel.text = getString(R.string.creating_game)
         updateLobby()
     }
 
     private fun joinClicked() {
         val code = binding.codeInput.text?.toString()?.trim().orEmpty()
-        if (code.length != 4 || !code.all { it.isDigit() }) {
+        if (code.length != 6 || !code.all { it.isDigit() }) {
             showError(getString(R.string.invalid_code))
             return
         }
         hideKeyboard()
 
-        val session = OnlineSession.join(this, code)
+        val session = OnlineSession.join(this, code, isInternet)
         configure(session)
         binding.statusLabel.text = getString(R.string.searching_game, code)
     }
@@ -161,6 +172,7 @@ class OnlineActivity : AppCompatActivity() {
 
     private fun configure(session: OnlineSession) {
         this.session = session
+        setModeEnabled(false)
         binding.createButton.isEnabled = false
         binding.joinButton.isEnabled = false
         binding.codeLayout.isEnabled = false
@@ -187,8 +199,12 @@ class OnlineActivity : AppCompatActivity() {
     private fun updateLobby() {
         val session = session ?: return
         val localName = session.localPlayerName ?: return
-        // El código puede cambiar si ya había otra partida anunciada con el mismo
-        binding.codeLabel.text = session.code
+        // El código puede cambiar si ya había otra partida con el mismo
+        if (session.isHost) {
+            binding.codeLabel.text = session.code
+            binding.codeLabel.isVisible = true
+            binding.startButton.isVisible = true
+        }
 
         val names = session.players.map { name ->
             if (name == localName) getString(R.string.player_you, name) else name

@@ -310,7 +310,7 @@ Varios dispositivos conectados a la misma Wi‑Fi juegan la misma partida, **mez
 - Los invitados **solo envían acciones** (`rollDice`, `answer`, `continueTurn`) y **pintan el estado** que reciben en cada `snapshot`. Como el anfitrión envía el texto completo de cada pregunta, los bancos de preguntas de iOS y Android no tienen que coincidir.
 - El anfitrión envía un snapshot al empezar, después de cada cambio y una vez por segundo mientras corre algún reloj.
 
-**Descubrimiento.** NSD (Bonjour / mDNS) con el tipo de servicio `_playtrivial._tcp` y el nombre `Trivial-<código>`, donde el código son 4 cifras al azar que el anfitrión muestra en grande. El puerto lo elige el sistema (`ServerSocket(0)`). Si el nombre ya existía en la red, el anfitrión prueba con otro código.
+**Descubrimiento.** NSD (Bonjour / mDNS) con el tipo de servicio `_playtrivial._tcp` y el nombre `Trivial-<código>`, donde el código son 6 cifras al azar (4 hasta el paso 18) que el anfitrión muestra en grande. El puerto lo elige el sistema (`ServerSocket(0)`). Si el nombre ya existía en la red, el anfitrión prueba con otro código.
 
 **Formato en el cable.** Cada mensaje son 4 bytes con la longitud en bytes del JSON (entero sin signo, big-endian) seguidos del JSON en UTF-8, con un tope de 1 MB. El JSON es un objeto con `"type"` y solo los campos que use cada tipo: los opcionales se omiten y nunca se envía `null`. `isTimeUp`, `isFinished` y `disconnected` se envían siempre.
 
@@ -393,6 +393,16 @@ val questions: List<Question> by lazy { localQuestions + openTriviaQuestions() }
 - **Licencia CC BY-SA 4.0:** la pantalla de inicio muestra «Incluye preguntas de Open Trivia DB (opentdb.com), con licencia CC BY-SA 4.0».
 - Para actualizar las preguntas, se vuelve a ejecutar `export` en el repo de iOS y se copia `data/questions.json` aquí con el nombre `opentdb_questions.json`.
 
+### Paso 18 · Partidas por internet con Firebase
+
+La sala tiene un selector **En esta Wi‑Fi / Por internet**. Por internet, los mensajes y la lógica (`HostGame`) son los mismos; `OnlineSession` cambia el canal por `FirebaseRoom`, que los lleva por **Firebase Realtime Database** con un usuario anónimo. El esquema (`rooms/<código>` con `hostUid`, `broadcast`, `members` e `inbox`) y las reglas de seguridad están explicados en el paso 18 del README de iOS; las dos apps juegan juntas también por internet.
+
+- Dependencias: plugin `com.google.gms.google-services` y BoM de Firebase con `firebase-auth` y `firebase-database`. Se usa el BoM **34.19.0**: el 35 está compilado con Kotlin 2.4 y AGP 9.4 trae Kotlin 2.2.
+- `app/google-services.json` va en el repo: identifica el proyecto, no es un secreto; lo que protege los datos son las reglas.
+- Por internet no se pide el permiso de red local.
+- Los códigos pasan de 4 a **6 cifras** en los dos modos.
+- Si en 15 segundos no se ha podido crear la partida o entrar en ella (sin conexión, código equivocado), se avisa.
+
 ---
 
 ## Cómo jugar
@@ -404,7 +414,7 @@ val questions: List<Question> by lazy { localQuestions + openTriviaQuestions() }
 5. El primero en conseguir los **6 quesitos** gana la partida. Si se acaba el tiempo antes, gana quien tenga **más aciertos**.
 6. En la pantalla final verás cuántas preguntas ha acertado y fallado cada jugador en cada categoría.
 7. Con **Salir** puedes abandonar la partida, guardándola para continuarla más tarde o sin guardar.
-8. Con **Jugar en red** puedes jugar con otros dispositivos (iPhone o Android) conectados a la misma Wi‑Fi: uno crea la partida y comparte el código de 4 cifras, y los demás se unen con él.
+8. Con **Jugar en red** puedes jugar con otros dispositivos (iPhone o Android), en la misma Wi‑Fi o **por internet**: uno crea la partida y comparte el código de 6 cifras, y los demás se unen con él.
 
 ### Más preguntas con The Trivia API (estudio previo)
 

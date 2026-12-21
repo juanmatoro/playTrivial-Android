@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "156813623320",
+    "firebase_url": "https://playtrivial-default-rtdb.europe-west1.firebasedatabase.app",
+    "project_id": "playtrivial",
+    "storage_bucket": "playtrivial.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:156813623320:android:c665ee385f61757bf9036d",
+        "android_client_info": {
+          "package_name": "com.juanmatoro.playtrivial"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD8ZB1xdjyH5TDk7XFxnn7lWdzU4On5G6w"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

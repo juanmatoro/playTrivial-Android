@@ -39,6 +39,31 @@
             android:orientation="vertical"
             android:padding="24dp">
 
+            <!-- Dónde se juega: en la misma Wi‑Fi o por internet -->
+            <com.google.android.material.button.MaterialButtonToggleGroup
+                android:id="@+id/modeToggle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="24dp"
+                app:checkedButton="@+id/wifiModeButton"
+                app:selectionRequired="true"
+                app:singleSelection="true">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/wifiModeButton"
+                    style="?attr/materialButtonOutlinedStyle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/mode_wifi" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/internetModeButton"
+                    style="?attr/materialButtonOutlinedStyle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/mode_internet" />
+            </com.google.android.material.button.MaterialButtonToggleGroup>
+
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/createButton"
                 android:layout_width="match_parent"
@@ -76,7 +101,7 @@
                         android:layout_height="wrap_content"
                         android:imeOptions="actionGo"
                         android:inputType="number"
-                        android:maxLength="4"
+                        android:maxLength="6"
                         android:textAlignment="center"
                         android:textAppearance="?attr/textAppearanceTitleLarge" />
                 </com.google.android.material.textfield.TextInputLayout>
@@ -102,7 +127,7 @@
                 android:textAppearance="?attr/textAppearanceDisplayLarge"
                 android:textStyle="bold"
                 android:visibility="gone"
-                tools:text="4827"
+                tools:text="482731"
                 tools:visibility="visible" />
 
             <TextView

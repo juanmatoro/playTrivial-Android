@@ -26,12 +26,16 @@
     <!-- Partida en red: sala -->
     <string name="online_title">Jugar en red</string>
     <string name="online_wifi_hint">Todos los dispositivos deben estar conectados a la misma red Wi‑Fi.</string>
+    <string name="online_internet_hint">Cada jugador puede estar en una red distinta: solo hace falta conexión a internet.</string>
+    <string name="creating_game">Creando la partida…</string>
+    <string name="mode_wifi">En esta Wi‑Fi</string>
+    <string name="mode_internet">Por internet</string>
     <string name="create_game">Crear partida</string>
     <string name="join_hint">o únete a una partida con su código</string>
     <string name="code_hint">Código</string>
     <string name="join_game">Unirse</string>
     <string name="searching_game">Buscando la partida %s…</string>
-    <string name="invalid_code">Escribe el código de 4 cifras que aparece en el dispositivo que ha creado la partida.</string>
+    <string name="invalid_code">Escribe el código de 6 cifras que aparece en el dispositivo que ha creado la partida.</string>
     <string name="lobby_players">Jugadores (%1$d/%2$d):</string>
     <string name="player_you">%s (tú)</string>
     <string name="share_code">Comparte el código con los demás jugadores.</string>

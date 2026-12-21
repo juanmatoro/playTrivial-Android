@@ -22,8 +22,9 @@ import java.util.Locale
 import kotlin.random.Random
 
 /**
- * Conexión de la partida en red local.
+ * Conexión de la partida en red: por la Wi‑Fi local o por internet (ver FirebaseRoom).
  *
+ * En la Wi‑Fi:
  * - El anfitrión anuncia la partida con NSD ("Trivial-<código>") y acepta conexiones TCP.
  * - Los invitados buscan la partida por su código y se conectan al anfitrión.
  * - Cada mensaje viaja como 4 bytes de longitud (big-endian) seguidos del JSON en UTF-8.
@@ -34,12 +35,15 @@ import kotlin.random.Random
 class OnlineSession private constructor(
     context: Context,
     val isHost: Boolean,
-    code: String
+    code: String,
+    val isInternet: Boolean
 ) {
     companion object {
         val MAX_PLAYERS = Player.funNames.size
         const val CONNECT_TIMEOUT_MS = 5_000
         const val SEARCH_TIMEOUT_MS = 15_000L
+        private const val INTERNET_TIMEOUT_MESSAGE =
+            "No se ha podido entrar en la partida. Comprueba el código y la conexión a internet."
         private const val HOST_LOST_MESSAGE =
             "Se ha perdido la conexión con el anfitrión: ha cerrado la partida o ha salido de la app."
 
@@ -47,20 +51,20 @@ class OnlineSession private constructor(
         var current: OnlineSession? = null
             private set
 
-        /** Código aleatorio de 4 cifras para la partida. */
-        fun randomCode(): String = String.format(Locale.ROOT, "%04d", Random.nextInt(10_000))
+        /** Código aleatorio de 6 cifras para la partida (también para las partidas por internet). */
+        fun randomCode(): String = String.format(Locale.ROOT, "%06d", Random.nextInt(1_000_000))
 
-        fun host(context: Context): OnlineSession {
+        fun host(context: Context, isInternet: Boolean): OnlineSession {
             current?.disconnect()
-            return OnlineSession(context, isHost = true, code = randomCode()).also {
+            return OnlineSession(context, isHost = true, code = randomCode(), isInternet = isInternet).also {
                 current = it
                 it.startHosting()
             }
         }
 
-        fun join(context: Context, code: String): OnlineSession {
+        fun join(context: Context, code: String, isInternet: Boolean): OnlineSession {
             current?.disconnect()
-            return OnlineSession(context, isHost = false, code = code).also {
+            return OnlineSession(context, isHost = false, code = code, isInternet = isInternet).also {
                 current = it
                 it.startJoining()
             }
@@ -118,11 +122,19 @@ class OnlineSession private constructor(
     // Invitado
     private var connection: PeerConnection? = null
 
+    // Partida por internet (null en la Wi‑Fi)
+    private val room: FirebaseRoom? = if (isInternet) FirebaseRoom { reason -> lost(reason) } else null
+    private val memberNames = mutableMapOf<String, String>()   // anfitrión: uid → nombre
+
     // MARK: - Anfitrión
 
     private fun startHosting() {
         freeNames = Player.funNames.shuffled().toMutableList()
         val hostName = freeNames.removeAt(0)
+        if (room != null) {
+            hostOnInternet(room, hostName)
+            return
+        }
         _lobby.value = Lobby(localPlayerName = hostName, players = listOf(hostName))
 
         val server = try {
@@ -179,17 +191,15 @@ class OnlineSession private constructor(
         if (message.type == NetworkMessage.HELLO) {
             // Un "hello" repetido de alguien que ya está dentro se ignora
             if (clientNames.containsKey(peer)) return
-            // Solo se puede entrar en la sala de espera y si queda sitio
-            if (isGameStarted || players.size >= MAX_PLAYERS || freeNames.isEmpty()) {
-                val reason = if (isGameStarted) "La partida ya ha empezado." else "La partida está llena."
+            val reason = rejectionReason()
+            if (reason != null) {
                 peer.send(NetworkMessage.rejected(reason))
                 peer.close()
                 clients.remove(peer)
                 return
             }
-            val name = freeNames.removeAt(0)
+            val name = addPlayer()
             clientNames[peer] = name
-            _lobby.value = _lobby.value.copy(players = players + name)
             peer.send(NetworkMessage.welcome(name))
             broadcast(NetworkMessage.lobby(players))
         } else {
@@ -201,7 +211,24 @@ class OnlineSession private constructor(
     private fun removeClient(peer: PeerConnection) {
         if (!clients.remove(peer)) return
         val name = clientNames.remove(peer) ?: return
+        removePlayer(name)
+    }
 
+    /** Solo se puede entrar en la sala de espera y si queda sitio. Devuelve null si puede entrar. */
+    private fun rejectionReason(): String? = when {
+        isGameStarted -> "La partida ya ha empezado."
+        players.size >= MAX_PLAYERS || freeNames.isEmpty() -> "La partida está llena."
+        else -> null
+    }
+
+    /** Da un nombre libre al jugador nuevo y lo añade a la sala. */
+    private fun addPlayer(): String {
+        val name = freeNames.removeAt(0)
+        _lobby.value = _lobby.value.copy(players = players + name)
+        return name
+    }
+
+    private fun removePlayer(name: String) {
         if (isGameStarted) {
             hostGame?.playerDisconnected(name)
         } else {
@@ -212,8 +239,43 @@ class OnlineSession private constructor(
         }
     }
 
+    private fun hostOnInternet(room: FirebaseRoom, hostName: String) {
+        failIfNotInLobby("No se ha podido crear la partida. Comprueba la conexión a internet.")
+        room.create(
+            firstLobby = NetworkMessage.lobby(listOf(hostName)),
+            onCreated = {
+                // El código lo elige la sala al crearse
+                code = room.code
+                _lobby.value = Lobby(localPlayerName = hostName, players = listOf(hostName))
+            },
+            onMemberJoined = { uid ->
+                if (memberNames.containsKey(uid)) return@create
+                val reason = rejectionReason()
+                if (reason != null) {
+                    room.rejectMember(uid, reason)
+                    return@create
+                }
+                val name = addPlayer()
+                memberNames[uid] = name
+                room.acceptMember(uid, name)
+                broadcast(NetworkMessage.lobby(players))
+            },
+            onMemberLeft = { uid ->
+                memberNames.remove(uid)?.let { removePlayer(it) }
+            },
+            onMessage = { uid, message ->
+                val name = memberNames[uid] ?: return@create
+                hostGame?.handle(name, message)
+            }
+        )
+    }
+
     /** Envía un mensaje a todos los invitados. */
     fun broadcast(message: NetworkMessage) {
+        room?.let {
+            it.broadcast(message)
+            return
+        }
         for (peer in clients) {
             if (clientNames.containsKey(peer)) peer.send(message)
         }
@@ -252,15 +314,24 @@ class OnlineSession private constructor(
     // MARK: - Invitado
 
     private fun startJoining() {
+        if (room != null) {
+            room.join(code, onName = { name ->
+                _lobby.value = _lobby.value.copy(localPlayerName = name)
+            }, onBroadcast = { message -> handleFromHost(message) })
+            failIfNotInLobby(INTERNET_TIMEOUT_MESSAGE)
+            return
+        }
         nsd.discover(serviceName, onResolved = { address, port -> connect(address, port) }, onFailed = { reason ->
             lost(reason)
         })
-        // Si en 15 segundos no aparece la partida, avisamos
+        failIfNotInLobby("No se encuentra la partida. Comprueba el código y que estáis en la misma red Wi‑Fi.")
+    }
+
+    /** Si en 15 segundos no se ha entrado en la sala (sin red, código equivocado...), avisamos. */
+    private fun failIfNotInLobby(reason: String) {
         scope.launch {
             delay(SEARCH_TIMEOUT_MS)
-            if (!isClosed && localPlayerName == null) {
-                lost("No se encuentra la partida. Comprueba el código y que estáis en la misma red Wi‑Fi.")
-            }
+            if (!isClosed && localPlayerName == null) lost(reason)
         }
     }
 
@@ -306,6 +377,7 @@ class OnlineSession private constructor(
 
     /** Invitado: envía un mensaje al anfitrión. */
     fun send(message: NetworkMessage) {
+        room?.send(message)
         connection?.send(message)
     }
 
@@ -322,6 +394,7 @@ class OnlineSession private constructor(
         if (isClosed) return
         isClosed = true
         hostGame?.stopTimer()
+        room?.close()
         nsd.release()
         connection?.close()
         connection = null
