@@ -15,7 +15,7 @@
     <dimen name="cheese_size">40dp</dimen>
     <dimen name="screen_padding">16dp</dimen>
     <string name="accept">Aceptar</string>
-    <string name="app_name">playTrivial</string>
+    <string name="app_name">Listillos</string>
     <string name="back_to_start">Volver al inicio</string>
     <string name="cancel">Cancelar</string>
     <string name="cheese_already_won">Ya tenías el quesito de %s.</string>

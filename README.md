@@ -1,6 +1,6 @@
 # playTrivial · Android 🎲
 
-Juego de preguntas tipo **Trivial** para Android hecho con **Kotlin** y vistas XML (ViewBinding, RecyclerView y Material 3).
+Juego de preguntas tipo **Trivial** para Android hecho con **Kotlin** y vistas XML (ViewBinding, RecyclerView y Material 3). En el dispositivo la app se llama **Listillos**.
 
 Es la versión Android de [playTrivial](https://github.com/juanmatoro/playTrivial) (UIKit + Storyboards): misma funcionalidad, mismas preguntas y la misma estructura, para poder leer las dos apps en paralelo y comparar cómo se resuelve lo mismo en cada plataforma.
 

@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">playTrivial</string>
+    <string name="app_name">Listillos</string>
 
     <!-- Pantalla de jugadores -->
     <string name="players_title">Nueva partida</string>
