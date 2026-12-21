@@ -13,3 +13,8 @@ build/
 .externalNativeBuild
 .cxx
 local.properties
+
+# Clave de subida a Google Play (nunca en git)
+keystore.properties
+*.jks
+*.keystore
