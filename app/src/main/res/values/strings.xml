@@ -3,6 +3,7 @@
 
     <!-- Pantalla de jugadores -->
     <string name="players_title">Nueva partida</string>
+    <string name="questions_attribution">Incluye preguntas de Open Trivia DB (opentdb.com), con licencia CC BY-SA 4.0</string>
     <string name="players_question">¿Cuántos jugadores?</string>
     <string name="players_one">1 jugador</string>
     <string name="players_many">%d jugadores</string>

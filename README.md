@@ -376,7 +376,22 @@ fun next(playerName: String, category: Category): Question {
 - `TrivialRepository.randomQuestion(category, excluding)` recibe las preguntas que hay que evitar.
 - El historial se guarda con la partida (`askedQuestions` en `SavedGame`). Es opcional, así que las partidas guardadas antes de este cambio se siguen pudiendo cargar.
 - Dos jugadores distintos sí pueden recibir la misma pregunta: lo que se evita es que se le repita **al mismo jugador**.
-- El test `AskedQuestionsTest` comprueba que 14 tiradas seguidas en la misma categoría dan 7 preguntas distintas y luego otras 7 distintas.
+- El test `AskedQuestionsTest` comprueba que, en una misma categoría, no se repite ninguna pregunta hasta haberlas visto todas, y que después empieza otra vuelta completa.
+
+### Paso 17 · Más de 2.000 preguntas de Open Trivia DB
+
+Además de las 42 preguntas propias, la app incluye **2.118 preguntas** de [Open Trivia DB](https://opentdb.com) traducidas al español de España. El fichero se genera con el script `scripts/opentdb/opentdb_questions.py` del repo de iOS (descarga, traducción, revisión y exportación; ver su README) y es **el mismo en las dos apps**.
+
+- Va en `app/src/main/resources/opentdb_questions.json`, no en `assets/`: así `TrivialRepository` (un `object` sin `Context`) lo lee con `getResourceAsStream`, también en los tests unitarios.
+- Se decodifica con kotlinx.serialization, porque tiene el mismo formato que `Question`:
+
+```kotlin
+val questions: List<Question> by lazy { localQuestions + openTriviaQuestions() }
+```
+
+- Ocupa 389 KB (unos 113 KB comprimido dentro del APK).
+- **Licencia CC BY-SA 4.0:** la pantalla de inicio muestra «Incluye preguntas de Open Trivia DB (opentdb.com), con licencia CC BY-SA 4.0».
+- Para actualizar las preguntas, se vuelve a ejecutar `export` en el repo de iOS y se copia `data/questions.json` aquí con el nombre `opentdb_questions.json`.
 
 ---
 
@@ -419,7 +434,7 @@ fun next(playerName: String, category: Category): Question {
 
 ## Próximos pasos
 
-- Ampliar el banco de preguntas con The Trivia API (ver el estudio previo), si la calidad del español compensa el plan de pago.
+- Revisar a mano las preguntas traducidas (sobre todo las muy centradas en Estados Unidos) y equilibrar las categorías: Entretenimiento tiene muchas más que Arte y Literatura o Deportes.
 - Guardar un histórico de partidas.
 - Guardar automáticamente después de cada respuesta.
 - Permitir escribir el nombre de cada jugador.

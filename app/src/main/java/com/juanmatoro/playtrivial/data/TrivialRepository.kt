@@ -1,9 +1,14 @@
 package com.juanmatoro.playtrivial.data
 
+import kotlinx.serialization.json.Json
+
 // Las 3 primeras preguntas de cada categoría están obtenidas de https://psicologiaymente.com/cultura/preguntas-trivial
 object TrivialRepository {
 
-    val questions: List<Question> = listOf(
+    /** Preguntas propias más las de Open Trivia DB traducidas (scripts/opentdb del repo de iOS). */
+    val questions: List<Question> by lazy { localQuestions + openTriviaQuestions() }
+
+    private val localQuestions: List<Question> = listOf(
         // Geografía
         Question(Category.GEOGRAPHY, "¿Cuál es el río más caudaloso del mundo?",
             listOf("Nilo", "Amazonas", "Yangtsé", "Misisipi"), 1),
@@ -100,6 +105,16 @@ object TrivialRepository {
         Question(Category.SPORTS, "¿En qué deporte se disputa el torneo de Wimbledon?",
             listOf("Golf", "Pádel", "Críquet", "Tenis"), 3),
     )
+
+    /**
+     * Preguntas de Open Trivia DB (https://opentdb.com, CC BY-SA 4.0) traducidas al español.
+     * Van en src/main/resources para leerlas sin Context, también en los tests unitarios.
+     */
+    private fun openTriviaQuestions(): List<Question> {
+        val stream = TrivialRepository::class.java.getResourceAsStream("/opentdb_questions.json")
+            ?: error("No se encuentra opentdb_questions.json")
+        return Json.decodeFromString(stream.bufferedReader().use { it.readText() })
+    }
 
     /** Simula la tirada del dado: devuelve una categoría aleatoria. */
     fun randomCategory(): Category {
