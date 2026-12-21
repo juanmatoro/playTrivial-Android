@@ -67,6 +67,9 @@ public final class ActivityGameBinding implements ViewBinding {
   public final TextView questionLabel;
 
   @NonNull
+  public final TextView questionTimerLabel;
+
+  @NonNull
   public final MaterialButton rollDiceButton;
 
   @NonNull
@@ -83,8 +86,9 @@ public final class ActivityGameBinding implements ViewBinding {
       @NonNull TextView categoryLabel, @NonNull LinearLayout categoryView, @NonNull View cheese0,
       @NonNull View cheese1, @NonNull View cheese2, @NonNull View cheese3, @NonNull View cheese4,
       @NonNull View cheese5, @NonNull LinearLayout cheesesRow, @NonNull LinearLayout content,
-      @NonNull TextView questionLabel, @NonNull MaterialButton rollDiceButton,
-      @NonNull LinearLayout root, @NonNull TextView timerLabel, @NonNull MaterialToolbar toolbar) {
+      @NonNull TextView questionLabel, @NonNull TextView questionTimerLabel,
+      @NonNull MaterialButton rollDiceButton, @NonNull LinearLayout root,
+      @NonNull TextView timerLabel, @NonNull MaterialToolbar toolbar) {
     this.rootView = rootView;
     this.answersList = answersList;
     this.appBar = appBar;
@@ -100,6 +104,7 @@ public final class ActivityGameBinding implements ViewBinding {
     this.cheesesRow = cheesesRow;
     this.content = content;
     this.questionLabel = questionLabel;
+    this.questionTimerLabel = questionTimerLabel;
     this.rollDiceButton = rollDiceButton;
     this.root = root;
     this.timerLabel = timerLabel;
@@ -217,6 +222,12 @@ public final class ActivityGameBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.questionTimerLabel;
+      TextView questionTimerLabel = ViewBindings.findChildViewById(rootView, id);
+      if (questionTimerLabel == null) {
+        break missingId;
+      }
+
       id = R.id.rollDiceButton;
       MaterialButton rollDiceButton = ViewBindings.findChildViewById(rootView, id);
       if (rollDiceButton == null) {
@@ -239,8 +250,8 @@ public final class ActivityGameBinding implements ViewBinding {
 
       return new ActivityGameBinding((LinearLayout) rootView, answersList, appBar,
           categoryImageView, categoryLabel, categoryView, cheese0, cheese1, cheese2, cheese3,
-          cheese4, cheese5, cheesesRow, content, questionLabel, rollDiceButton, root, timerLabel,
-          toolbar);
+          cheese4, cheese5, cheesesRow, content, questionLabel, questionTimerLabel, rollDiceButton,
+          root, timerLabel, toolbar);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

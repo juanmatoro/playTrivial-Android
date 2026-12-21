@@ -49,12 +49,16 @@
     <string name="players_one">1 jugador</string>
     <string name="players_question">¿Cuántos jugadores?</string>
     <string name="players_title">Nueva partida</string>
+    <string name="question_time">⏳ Tiempo por pregunta</string>
+    <string name="question_time_up_title">⏳ ¡Tiempo agotado!</string>
+    <string name="question_timer">⏳ %d s</string>
     <string name="roll_dice">Tirar dado</string>
     <string name="roll_dice_hint">Pulsa «Tirar dado» para obtener una categoría y una pregunta</string>
     <string name="roll_dice_hint_player">%s, pulsa «Tirar dado» para obtener una categoría y una pregunta</string>
     <string name="save_and_exit">Guardar y salir</string>
     <string name="saved_game_message">Si empiezas una partida nueva, se borrará la partida guardada.</string>
     <string name="saved_game_title">Hay una partida guardada</string>
+    <string name="seconds_short">%d s</string>
     <string name="start_game">Empezar partida</string>
     <string name="start_new">Empezar nueva</string>
     <string name="time_over_message">⏰ Se acabó el tiempo.</string>

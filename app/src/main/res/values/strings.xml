@@ -18,6 +18,8 @@
     <string name="game_duration">⏱ Duración de la partida</string>
     <string name="no_limit">Sin límite</string>
     <string name="minutes_short">%d min</string>
+    <string name="question_time">⏳ Tiempo por pregunta</string>
+    <string name="seconds_short">%d s</string>
 
     <!-- Pantalla de juego -->
     <string name="game_title">Trivial</string>
@@ -43,6 +45,8 @@
     <string name="keep_playing_button">Seguir jugando</string>
     <string name="game_timer">⏱ %1$d:%2$02d</string>
     <string name="time_over_message">⏰ Se acabó el tiempo.</string>
+    <string name="question_timer">⏳ %d s</string>
+    <string name="question_time_up_title">⏳ ¡Tiempo agotado!</string>
 
     <!-- Pantalla de victoria -->
     <string name="you_won">¡Has ganado!</string>

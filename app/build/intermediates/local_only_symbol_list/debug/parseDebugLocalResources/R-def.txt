@@ -60,6 +60,9 @@ id increaseButton
 id playAgainButton
 id playersCountLabel
 id questionLabel
+id questionTimeButton
+id questionTimeRow
+id questionTimerLabel
 id rollDiceButton
 id root
 id startButton
@@ -113,12 +116,16 @@ string players_many
 string players_one
 string players_question
 string players_title
+string question_time
+string question_time_up_title
+string question_timer
 string roll_dice
 string roll_dice_hint
 string roll_dice_hint_player
 string save_and_exit
 string saved_game_message
 string saved_game_title
+string seconds_short
 string start_game
 string start_new
 string time_over_message

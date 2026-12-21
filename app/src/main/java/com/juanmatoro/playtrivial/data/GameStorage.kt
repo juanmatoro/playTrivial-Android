@@ -10,7 +10,9 @@ data class SavedGame(
     val currentPlayerIndex: Int,
     // Límite de tiempo de la partida y tiempo restante, en segundos (null = sin límite)
     val timeLimit: Int? = null,
-    val remainingSeconds: Int? = null
+    val remainingSeconds: Int? = null,
+    // Límite de tiempo para responder cada pregunta, en segundos (null = sin límite)
+    val questionTimeLimit: Int? = null
 ) {
     val currentPlayer: Player
         get() = players[currentPlayerIndex]

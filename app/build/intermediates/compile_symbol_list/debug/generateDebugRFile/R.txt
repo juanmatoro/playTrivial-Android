@@ -58,6 +58,9 @@ int id increaseButton 0x0
 int id playAgainButton 0x0
 int id playersCountLabel 0x0
 int id questionLabel 0x0
+int id questionTimeButton 0x0
+int id questionTimeRow 0x0
+int id questionTimerLabel 0x0
 int id rollDiceButton 0x0
 int id root 0x0
 int id startButton 0x0
@@ -111,12 +114,16 @@ int string players_many 0x0
 int string players_one 0x0
 int string players_question 0x0
 int string players_title 0x0
+int string question_time 0x0
+int string question_time_up_title 0x0
+int string question_timer 0x0
 int string roll_dice 0x0
 int string roll_dice_hint 0x0
 int string roll_dice_hint_player 0x0
 int string save_and_exit 0x0
 int string saved_game_message 0x0
 int string saved_game_title 0x0
+int string seconds_short 0x0
 int string start_game 0x0
 int string start_new 0x0
 int string time_over_message 0x0

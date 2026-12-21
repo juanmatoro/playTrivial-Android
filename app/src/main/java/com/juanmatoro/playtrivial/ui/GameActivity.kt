@@ -42,6 +42,7 @@ class GameActivity : AppCompatActivity() {
         const val EXTRA_CURRENT_PLAYER_INDEX = "currentPlayerIndex"
         const val EXTRA_TIME_LIMIT = "timeLimit"
         const val EXTRA_REMAINING_SECONDS = "remainingSeconds"
+        const val EXTRA_QUESTION_TIME_LIMIT = "questionTimeLimit"
     }
 
     private lateinit var binding: ActivityGameBinding
@@ -57,6 +58,13 @@ class GameActivity : AppCompatActivity() {
     private var remainingSeconds: Int? = null
     private var isTimeUp = false
     private var timerJob: Job? = null
+
+    // Límite de tiempo para responder cada pregunta en segundos (null = sin límite)
+    private var questionTimeLimit: Int? = null
+    private var questionRemainingSeconds: Int? = null
+
+    private val isQuestionPending: Boolean
+        get() = currentQuestion != null && selectedAnswer == null
 
     // Alerta abierta en este momento (equivale a presentedViewController en iOS)
     private var currentDialog: AlertDialog? = null
@@ -101,6 +109,7 @@ class GameActivity : AppCompatActivity() {
         currentPlayerIndex = intent.getIntExtra(EXTRA_CURRENT_PLAYER_INDEX, 0)
         timeLimit = intent.getIntExtra(EXTRA_TIME_LIMIT, -1).takeIf { it >= 0 }
         remainingSeconds = intent.getIntExtra(EXTRA_REMAINING_SECONDS, -1).takeIf { it >= 0 }
+        questionTimeLimit = intent.getIntExtra(EXTRA_QUESTION_TIME_LIMIT, -1).takeIf { it >= 0 }
 
         startTurn()
         updateTimerLabel()
@@ -113,7 +122,7 @@ class GameActivity : AppCompatActivity() {
 
     override fun onStop() {
         super.onStop()
-        // El reloj se para al salir de la pantalla (guardar, salir o pantalla final)
+        // Los relojes se paran al salir de la pantalla (guardar, salir o pantalla final)
         stopTimer()
     }
 
@@ -147,6 +156,8 @@ class GameActivity : AppCompatActivity() {
     private fun startTurn() {
         currentQuestion = null
         selectedAnswer = null
+        questionRemainingSeconds = null
+        updateQuestionTimerLabel()
 
         if (players.size > 1) {
             supportActionBar?.title = getString(R.string.turn_of, currentPlayer.name)
@@ -217,17 +228,20 @@ class GameActivity : AppCompatActivity() {
         showCategory(category)
         binding.questionLabel.text = question.text
 
+        // Empieza la cuenta atrás para responder
+        questionRemainingSeconds = questionTimeLimit
+        updateQuestionTimerLabel()
+
         // No se puede volver a tirar hasta responder la pregunta
         binding.rollDiceButton.isEnabled = false
         answerAdapter.show(question, selectedAnswer)
     }
 
-    // MARK: - Tiempo de la partida
+    // MARK: - Tiempo de la partida y de la pregunta
 
     private fun startTimer() {
-        val seconds = remainingSeconds
-        if (seconds == null || seconds <= 0 || timerJob != null) return
-        // Corrutina ligada al ciclo de vida que descuenta un segundo cada vez
+        if ((timeLimit == null && questionTimeLimit == null) || timerJob != null) return
+        // Corrutina ligada al ciclo de vida que descuenta un segundo cada vez (sirve para los dos relojes)
         timerJob = lifecycleScope.launch {
             while (isActive) {
                 delay(1_000)
@@ -243,17 +257,49 @@ class GameActivity : AppCompatActivity() {
     }
 
     private fun timerTick() {
+        questionTimerTick()
+
         val seconds = remainingSeconds ?: return
+        if (isTimeUp) return
         remainingSeconds = (seconds - 1).coerceAtLeast(0)
         updateTimerLabel()
 
         if (remainingSeconds == 0) {
-            stopTimer()
             isTimeUp = true
             binding.rollDiceButton.isEnabled = false
             // Si hay una pregunta pendiente o una alerta abierta, se termina al cerrarla
             finishIfTimeIsUp()
         }
+    }
+
+    private fun questionTimerTick() {
+        val seconds = questionRemainingSeconds ?: return
+        if (!isQuestionPending) return
+        questionRemainingSeconds = (seconds - 1).coerceAtLeast(0)
+        updateQuestionTimerLabel()
+
+        // Si se agota, cuenta como fallo (esperando a que se cierre cualquier alerta abierta)
+        if (questionRemainingSeconds == 0 && !isDialogShowing) {
+            checkAnswer(null)
+        }
+    }
+
+    private fun updateQuestionTimerLabel() {
+        val seconds = questionRemainingSeconds
+        if (seconds == null || !isQuestionPending) {
+            binding.questionTimerLabel.isVisible = false
+            return
+        }
+        binding.questionTimerLabel.isVisible = true
+        binding.questionTimerLabel.text = getString(R.string.question_timer, seconds)
+        // En los últimos 10 segundos se pone en rojo
+        binding.questionTimerLabel.setTextColor(
+            if (seconds <= 10) {
+                ContextCompat.getColor(this, R.color.answer_wrong)
+            } else {
+                MaterialColors.getColor(binding.root, com.google.android.material.R.attr.colorOnSurfaceVariant)
+            }
+        )
     }
 
     private fun updateTimerLabel() {
@@ -279,7 +325,6 @@ class GameActivity : AppCompatActivity() {
      * Devuelve true si la partida ha terminado.
      */
     private fun finishIfTimeIsUp(): Boolean {
-        val isQuestionPending = currentQuestion != null && selectedAnswer == null
         if (!isTimeUp || isQuestionPending || isDialogShowing) return false
         GameStorage.delete(this)
         goToVictory()
@@ -291,7 +336,7 @@ class GameActivity : AppCompatActivity() {
         if (isDialogShowing) return
         // Solo se puede guardar entre preguntas, para no esquivar una pregunta pendiente
         // (y no si ya se ha acabado el tiempo)
-        val canSave = (currentQuestion == null || selectedAnswer != null) && !isTimeUp
+        val canSave = !isQuestionPending && !isTimeUp
 
         val builder = MaterialAlertDialogBuilder(this)
             .setTitle(R.string.exit_title)
@@ -308,7 +353,7 @@ class GameActivity : AppCompatActivity() {
             }
         if (canSave) {
             builder.setPositiveButton(R.string.save_and_exit) { _, _ ->
-                GameStorage.save(this, SavedGame(players, currentPlayerIndex, timeLimit, remainingSeconds))
+                GameStorage.save(this, SavedGame(players, currentPlayerIndex, timeLimit, remainingSeconds, questionTimeLimit))
                 finish()
             }
         }
@@ -319,14 +364,17 @@ class GameActivity : AppCompatActivity() {
             ?.setTextColor(ContextCompat.getColor(this, R.color.answer_wrong))
     }
 
-    private fun checkAnswer(index: Int) {
+    /** Comprueba la respuesta elegida. `null` significa que se acabó el tiempo de la pregunta (cuenta como fallo). */
+    private fun checkAnswer(index: Int?) {
         val question = currentQuestion ?: return
         if (selectedAnswer != null) return
 
-        selectedAnswer = index
-        answerAdapter.show(question, index)
+        // -1 marca la pregunta como respondida sin resaltar ninguna respuesta en rojo
+        selectedAnswer = index ?: -1
+        answerAdapter.show(question, selectedAnswer)
+        updateQuestionTimerLabel()
 
-        val isCorrect = question.isCorrect(index)
+        val isCorrect = index != null && question.isCorrect(index)
         currentPlayer.stats.register(question.category, isCorrect)
 
         val title: String
@@ -346,7 +394,7 @@ class GameActivity : AppCompatActivity() {
                 message += "\n\n" + getString(R.string.keep_playing, currentPlayer.name)
             }
         } else {
-            title = getString(R.string.wrong_title)
+            title = getString(if (index == null) R.string.question_time_up_title else R.string.wrong_title)
             message = getString(R.string.correct_answer_was, question.answers[question.correctAnswer])
             if (isTimeUp) {
                 message += "\n\n" + getString(R.string.time_over_message)

@@ -51,6 +51,12 @@ public final class ActivityPlayersBinding implements ViewBinding {
   public final TextView playersCountLabel;
 
   @NonNull
+  public final MaterialButton questionTimeButton;
+
+  @NonNull
+  public final LinearLayout questionTimeRow;
+
+  @NonNull
   public final LinearLayout root;
 
   @NonNull
@@ -64,6 +70,7 @@ public final class ActivityPlayersBinding implements ViewBinding {
       @NonNull TextView continueSubtitle, @NonNull MaterialButton decreaseButton,
       @NonNull MaterialButton durationButton, @NonNull LinearLayout durationRow,
       @NonNull MaterialButton increaseButton, @NonNull TextView playersCountLabel,
+      @NonNull MaterialButton questionTimeButton, @NonNull LinearLayout questionTimeRow,
       @NonNull LinearLayout root, @NonNull MaterialButton startButton,
       @NonNull MaterialToolbar toolbar) {
     this.rootView = rootView;
@@ -76,6 +83,8 @@ public final class ActivityPlayersBinding implements ViewBinding {
     this.durationRow = durationRow;
     this.increaseButton = increaseButton;
     this.playersCountLabel = playersCountLabel;
+    this.questionTimeButton = questionTimeButton;
+    this.questionTimeRow = questionTimeRow;
     this.root = root;
     this.startButton = startButton;
     this.toolbar = toolbar;
@@ -162,6 +171,18 @@ public final class ActivityPlayersBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.questionTimeButton;
+      MaterialButton questionTimeButton = ViewBindings.findChildViewById(rootView, id);
+      if (questionTimeButton == null) {
+        break missingId;
+      }
+
+      id = R.id.questionTimeRow;
+      LinearLayout questionTimeRow = ViewBindings.findChildViewById(rootView, id);
+      if (questionTimeRow == null) {
+        break missingId;
+      }
+
       LinearLayout root = (LinearLayout) rootView;
 
       id = R.id.startButton;
@@ -178,7 +199,7 @@ public final class ActivityPlayersBinding implements ViewBinding {
 
       return new ActivityPlayersBinding((LinearLayout) rootView, appBar, content, continueCard,
           continueSubtitle, decreaseButton, durationButton, durationRow, increaseButton,
-          playersCountLabel, root, startButton, toolbar);
+          playersCountLabel, questionTimeButton, questionTimeRow, root, startButton, toolbar);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

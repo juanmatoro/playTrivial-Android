@@ -261,13 +261,37 @@ timerJob = lifecycleScope.launch {
 - La pantalla final muestra «⏰ ¡Se acabó el tiempo!» y, por ejemplo, «Gana 🐢 Tortuga Erudita con 3 aciertos».
 - «Jugar de nuevo» reinicia la partida con el tiempo completo.
 
+### Paso 14 · Tiempo por pregunta
+
+Además del tiempo de la partida, se puede limitar el tiempo para **responder cada pregunta**: Sin límite, 30, 45, 60 o 90 segundos. En **Nueva partida** hay un segundo desplegable, «⏳ Tiempo por pregunta», construido con el mismo `showOptionsMenu()` que el de la duración.
+
+**Cuenta atrás de la pregunta.** `GameActivity` guarda `questionTimeLimit` y `questionRemainingSeconds`. Al tirar el dado empieza la cuenta atrás y se muestra bajo la categoría un reloj «⏳ N s» que se pone en rojo en los últimos 10 segundos. El mismo `timerJob` sirve para los dos relojes: en cada tick descuenta primero el de la pregunta y luego el de la partida.
+
+```kotlin
+private fun questionTimerTick() {
+    val seconds = questionRemainingSeconds ?: return
+    if (!isQuestionPending) return
+    questionRemainingSeconds = (seconds - 1).coerceAtLeast(0)
+    updateQuestionTimerLabel()
+
+    // Si se agota, cuenta como fallo (esperando a que se cierre cualquier alerta abierta)
+    if (questionRemainingSeconds == 0 && !isDialogShowing) {
+        checkAnswer(null)
+    }
+}
+```
+
+**Si se agota el tiempo**, `checkAnswer(null)` marca la pregunta como fallada: `selectedAnswer` pasa a `-1`, así la respuesta correcta se ve en verde pero ninguna en rojo. La alerta dice «⏳ ¡Tiempo agotado!» con la respuesta correcta y el turno pasa al siguiente jugador.
+
+El límite por pregunta también se guarda en `SavedGame` (`questionTimeLimit`) y se recupera al continuar la partida.
+
 ---
 
 ## Cómo jugar
 
-1. En **Nueva partida**, elige el número de jugadores (de 1 a 6) y, si quieres, una **duración máxima** de la partida (hasta 60 min). Pulsa **Empezar partida**.
+1. En **Nueva partida**, elige el número de jugadores (de 1 a 6) y, si quieres, una **duración máxima** de la partida (hasta 60 min) y un **tiempo por pregunta** (hasta 90 s). Pulsa **Empezar partida**.
 2. El jugador en turno pulsa **Tirar dado** para obtener una categoría y una pregunta.
-3. Toca la respuesta que creas correcta.
+3. Toca la respuesta que creas correcta. Si hay tiempo por pregunta y se agota, cuenta como fallo.
 4. Si aciertas, ganas el quesito de esa categoría (si no lo tenías ya) y **vuelves a tirar**. Si fallas, el turno pasa al siguiente jugador.
 5. El primero en conseguir los **6 quesitos** gana la partida. Si se acaba el tiempo antes, gana quien tenga **más aciertos**.
 6. En la pantalla final verás cuántas preguntas ha acertado y fallado cada jugador en cada categoría.
