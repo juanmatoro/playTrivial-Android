@@ -46,10 +46,20 @@ app/src/main/
 │   │   ├── GameStorage.kt         // Guardar, cargar y borrar la partida (SharedPreferences)
 │   │   ├── Player.kt              // Jugador: nombre, quesitos y estadísticas
 │   │   └── TrivialRepository.kt   // Banco de preguntas y funciones aleatorias
+│   ├── net/                       // Partida en red local (paso 15)
+│   │   ├── NetworkMessage.kt      // Mensajes y snapshot del protocolo (kotlinx.serialization)
+│   │   ├── Framing.kt             // 4 bytes de longitud + JSON UTF-8
+│   │   ├── PeerConnection.kt      // Una conexión TCP: lector y escritor con corrutinas
+│   │   ├── TrivialNsd.kt          // Anunciar y buscar partidas con NSD (Bonjour/mDNS)
+│   │   ├── OnlineSession.kt       // Sala, conexiones y estado compartido (StateFlow)
+│   │   └── HostGame.kt            // Lógica autoritativa del anfitrión
 │   ├── ui/
 │   │   ├── PlayersActivity.kt     // Selección del número de jugadores
 │   │   ├── GameActivity.kt        // Pantalla de juego
 │   │   ├── VictoryActivity.kt     // Pantalla de victoria
+│   │   ├── OnlineActivity.kt      // Sala de la partida en red (crear / unirse)
+│   │   ├── OnlineGameActivity.kt  // Pantalla de juego en red
+│   │   ├── GameBoard.kt           // Categoría y quesitos (compartido por las dos pantallas de juego)
 │   │   ├── AnswerAdapter.kt       // Lista de respuestas (equivale a AnswerViewCell)
 │   │   └── StatsAdapter.kt        // Estadísticas por jugador y categoría (equivale a CategoryStatsViewCell)
 │   └── utils/
@@ -75,6 +85,9 @@ app/src/main/
 | SF Symbols | Vector drawables de Material Icons |
 | `UIButton` con `menu` | `MaterialButton` + `PopupMenu` |
 | `Task` + `Task.sleep` | Corrutina en `lifecycleScope` + `delay` |
+| `NWListener` / `NWBrowser` (Bonjour) | `ServerSocket` + `NsdManager` |
+| `NWConnection` | `Socket` con corrutinas en `Dispatchers.IO` |
+| `Codable` (protocolo de red) | `kotlinx.serialization` con `@Serializable` |
 | `.systemBlue`, `.systemGreen`… | Los mismos colores en `colors.xml` |
 
 ---
@@ -285,6 +298,57 @@ private fun questionTimerTick() {
 
 El límite por pregunta también se guarda en `SavedGame` (`questionTimeLimit`) y se recupera al continuar la partida.
 
+### Paso 15 · Multijugador en red local (interoperable con iOS)
+
+Varios dispositivos conectados a la misma Wi‑Fi juegan la misma partida, **mezclando iPhone y Android**: un iPhone puede crear la partida y un Android unirse, o al revés. Las dos apps hablan exactamente el mismo protocolo.
+
+**Arquitectura.** Cliente–servidor con **anfitrión autoritativo**:
+
+- El anfitrión ejecuta **toda** la lógica (`HostGame`): dado, pregunta, turnos, temporizadores, puntuación y fin de partida. También es un jugador: el primero de la lista. Sus propias acciones pasan por `HostGame.handle()` igual que las de los invitados.
+- Los invitados **solo envían acciones** (`rollDice`, `answer`, `continueTurn`) y **pintan el estado** que reciben en cada `snapshot`. Como el anfitrión envía el texto completo de cada pregunta, los bancos de preguntas de iOS y Android no tienen que coincidir.
+- El anfitrión envía un snapshot al empezar, después de cada cambio y una vez por segundo mientras corre algún reloj.
+
+**Descubrimiento.** NSD (Bonjour / mDNS) con el tipo de servicio `_playtrivial._tcp` y el nombre `Trivial-<código>`, donde el código son 4 cifras al azar que el anfitrión muestra en grande. El puerto lo elige el sistema (`ServerSocket(0)`). Si el nombre ya existía en la red, el anfitrión prueba con otro código.
+
+**Formato en el cable.** Cada mensaje son 4 bytes con la longitud en bytes del JSON (entero sin signo, big-endian) seguidos del JSON en UTF-8, con un tope de 1 MB. El JSON es un objeto con `"type"` y solo los campos que use cada tipo: los opcionales se omiten y nunca se envía `null`. `isTimeUp`, `isFinished` y `disconnected` se envían siempre.
+
+```kotlin
+val json = Json { encodeDefaults = false; explicitNulls = false; ignoreUnknownKeys = true }
+
+@Serializable
+data class GameSnapshot(
+    val players: List<PlayerState>,
+    val currentPlayerIndex: Int,
+    val question: Question? = null,
+    val selectedAnswer: Int? = null,          // -1 = tiempo de la pregunta agotado
+    val remainingSeconds: Int? = null,
+    val questionRemainingSeconds: Int? = null,
+    @EncodeDefault(ALWAYS) val isTimeUp: Boolean = false,
+    val resultMessage: String? = null,
+    @EncodeDefault(ALWAYS) val isFinished: Boolean = false
+)
+```
+
+Las categorías viajan siempre como su `id` entero (0 Geografía … 5 Deportes), nunca como nombre ni como `ordinal`: `Category` tiene un `id` explícito y un serializador propio.
+
+**Sala (`OnlineActivity`).** «Crear partida» anuncia el servicio y abre el `ServerSocket`; muestra el código y la lista de jugadores con «(tú)», y «Empezar partida» se activa con 2 o más. «Unirse» busca `Trivial-<código>` durante 15 s; si no aparece avisa. Al conectar, el invitado envía `hello` y el anfitrión responde `welcome` con un nombre libre al azar y difunde `lobby`. Si la sala está llena (6) o la partida ya ha empezado, responde `rejected` con el motivo y cierra. Los tiempos de partida y de pregunta elegidos en «Nueva partida» se aplican si este dispositivo es el anfitrión. Las partidas en red no se guardan.
+
+**Juego (`OnlineGameActivity`).** La misma pantalla para todos, sin alertas: el resultado aparece en la propia pantalla y el botón principal sirve para «Tirar dado» o «Continuar» (los demás ven «Esperando a <nombre>»). El título dice «Tu turno» o «Turno de <nombre>» y el subtítulo «Eres <nombre>». Solo el jugador en turno puede responder. Al terminar, todos ven la pantalla final con «Volver al inicio»; si fue por tiempo, «⏰ ¡Se acabó el tiempo!».
+
+**Desconexiones.**
+
+- Un invitado se va de la sala: se libera su nombre y se difunde un `lobby` nuevo.
+- Un invitado se va durante la partida: queda marcado `disconnected`, se saltan sus turnos y, si era el suyo, la pregunta pendiente se borra y el turno pasa al siguiente conectado. Si solo queda el anfitrión, la partida **continúa** (puede terminarla con «Salir»), igual que en iOS.
+- El anfitrión cierra o se cae: los invitados ven «El anfitrión ha cerrado la partida.» y vuelven al inicio.
+
+**Detalles de Android.**
+
+- Permisos: `INTERNET`, `ACCESS_WIFI_STATE`, `CHANGE_WIFI_MULTICAST_STATE` y, desde **Android 17 (API 37)**, el permiso de ejecución `ACCESS_LOCAL_NETWORK`, que se pide al crear o unirse a una partida (sin él `NsdManager` lanza `SecurityException`). `NsdManager` no necesita `NEARBY_WIFI_DEVICES` ni ubicación.
+- Toda la lógica corre en el hilo principal; la red va en `Dispatchers.IO`: una corrutina lectora por conexión y un canal por socket para que las escrituras no se mezclen (`PeerConnection`). El estado se publica con `StateFlow` (`lobby`, `snapshot`, `closedReason`).
+- Durante la búsqueda se adquiere un `MulticastLock`. Al salir de la sala o terminar se desregistra el servicio, se para la búsqueda y se cierran los sockets.
+
+**Cómo probarlo.** Hacen falta dos dispositivos en la misma Wi‑Fi sin «aislamiento de clientes» (las redes de invitados suelen bloquear mDNS). Los emuladores de Android no ven el mDNS de la red real: usa móviles físicos, o un móvil Android y el simulador de iOS en un Mac de la misma Wi‑Fi. En un dispositivo: **Jugar en red ▸ Crear partida**; en el otro, escribe el código y pulsa **Unirse**. Los tests unitarios (`./gradlew testDebugUnitTest`) comprueban el snapshot de ejemplo del protocolo, el framing con emoji y la lógica del anfitrión.
+
 ---
 
 ## Cómo jugar
@@ -296,6 +360,7 @@ El límite por pregunta también se guarda en `SavedGame` (`questionTimeLimit`) 
 5. El primero en conseguir los **6 quesitos** gana la partida. Si se acaba el tiempo antes, gana quien tenga **más aciertos**.
 6. En la pantalla final verás cuántas preguntas ha acertado y fallado cada jugador en cada categoría.
 7. Con **Salir** puedes abandonar la partida, guardándola para continuarla más tarde o sin guardar.
+8. Con **Jugar en red** puedes jugar con otros dispositivos (iPhone o Android) conectados a la misma Wi‑Fi: uno crea la partida y comparte el código de 4 cifras, y los demás se unen con él.
 
 ## Próximos pasos
 
@@ -303,4 +368,4 @@ El límite por pregunta también se guarda en `SavedGame` (`questionTimeLimit`) 
 - Guardar un histórico de partidas.
 - Guardar automáticamente después de cada respuesta.
 - Permitir escribir el nombre de cada jugador.
-- Hacerlo online: partidas multijugador entre varios dispositivos.
+- Partidas online fuera de la red local (a través de internet).
