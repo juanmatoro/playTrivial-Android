@@ -1,0 +1,8 @@
+com.juanmatoro.playtrivial.app-pngs-0 /Users/Mananas/Develops/playTrivial-Android/app/build/generated/res/pngs/debug
+com.juanmatoro.playtrivial.app-updated_navigation_xml-1 /Users/Mananas/Develops/playTrivial-Android/app/build/generated/updated_navigation_xml/debug
+com.juanmatoro.playtrivial.app-packageDebugResources-2 /Users/Mananas/Develops/playTrivial-Android/app/build/intermediates/incremental/debug/packageDebugResources/merged.dir
+com.juanmatoro.playtrivial.app-packageDebugResources-3 /Users/Mananas/Develops/playTrivial-Android/app/build/intermediates/incremental/debug/packageDebugResources/stripped.dir
+com.juanmatoro.playtrivial.app-debug-4 /Users/Mananas/Develops/playTrivial-Android/app/build/intermediates/merged_res/debug/mergeDebugResources
+com.juanmatoro.playtrivial.app-debug-5 /Users/Mananas/Develops/playTrivial-Android/app/src/debug/res
+com.juanmatoro.playtrivial.app-main-6 /Users/Mananas/Develops/playTrivial-Android/app/src/main/res
+gradleHome-0 /Users/Mananas/.gradle

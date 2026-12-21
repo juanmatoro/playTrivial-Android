@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Colores de las categorías: los mismos "system colors" que usa la app de iOS -->
+    <color name="category_geography">#FF007AFF</color>     <!-- systemBlue -->
+    <color name="category_art">#FFAF52DE</color>           <!-- systemPurple -->
+    <color name="category_history">#FFFFCC00</color>       <!-- systemYellow -->
+    <color name="category_entertainment">#FFFF2D55</color> <!-- systemPink -->
+    <color name="category_science">#FF34C759</color>       <!-- systemGreen -->
+    <color name="category_sports">#FFFF9500</color>        <!-- systemOrange -->
+
+    <!-- Respuestas correcta e incorrecta -->
+    <color name="answer_correct">#FF34C759</color>         <!-- systemGreen -->
+    <color name="answer_wrong">#FFFF3B30</color>           <!-- systemRed -->
+
+    <!-- Borde de las tarjetas -->
+    <color name="card_stroke">#FFBDBDBD</color>
+
+    <!-- Icono de la app -->
+    <color name="ic_launcher_background">#FF007AFF</color>
+</resources>

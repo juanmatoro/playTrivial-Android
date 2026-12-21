@@ -1,0 +1,10 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Tema base de la app: Material 3 con variante clara/oscura automática
+         (DayNight) y sin ActionBar del sistema (ponemos la nuestra en el layout). -->
+    <style name="Base.Theme.PlayTrivial" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/category_geography</item>
+        <item name="colorOnPrimary">@color/white</item>
+    </style>
+
+    <style name="Theme.PlayTrivial" parent="Base.Theme.PlayTrivial" />
+</resources>

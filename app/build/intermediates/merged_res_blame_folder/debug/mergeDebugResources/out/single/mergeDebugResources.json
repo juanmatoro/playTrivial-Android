@@ -1,0 +1,110 @@
+[
+    {
+        "merged": "com.juanmatoro.playtrivial.app-debug-40:/drawable_ic_globe.xml.flat",
+        "source": "com.juanmatoro.playtrivial.app-main-42:/drawable/ic_globe.xml"
+    },
+    {
+        "merged": "com.juanmatoro.playtrivial.app-debug-40:/mipmap-anydpi_ic_launcher_round.xml.flat",
+        "source": "com.juanmatoro.playtrivial.app-main-42:/mipmap-anydpi/ic_launcher_round.xml"
+    },
+    {
+        "merged": "com.juanmatoro.playtrivial.app-debug-40:/drawable_ic_exit.xml.flat",
+        "source": "com.juanmatoro.playtrivial.app-main-42:/drawable/ic_exit.xml"
+    },
+    {
+        "merged": "com.juanmatoro.playtrivial.app-debug-40:/drawable_ic_palette.xml.flat",
+        "source": "com.juanmatoro.playtrivial.app-main-42:/drawable/ic_palette.xml"
+    },
+    {
+        "merged": "com.juanmatoro.playtrivial.app-debug-40:/layout_item_player_header.xml.flat",
+        "source": "com.juanmatoro.playtrivial.app-main-42:/layout/item_player_header.xml"
+    },
+    {
+        "merged": "com.juanmatoro.playtrivial.app-debug-40:/menu_menu_game.xml.flat",
+        "source": "com.juanmatoro.playtrivial.app-main-42:/menu/menu_game.xml"
+    },
+    {
+        "merged": "com.juanmatoro.playtrivial.app-debug-40:/layout_activity_victory.xml.flat",
+        "source": "com.juanmatoro.playtrivial.app-main-42:/layout/activity_victory.xml"
+    },
+    {
+        "merged": "com.juanmatoro.playtrivial.app-debug-40:/drawable_ic_leaf.xml.flat",
+        "source": "com.juanmatoro.playtrivial.app-main-42:/drawable/ic_leaf.xml"
+    },
+    {
+        "merged": "com.juanmatoro.playtrivial.app-debug-40:/drawable_ic_play.xml.flat",
+        "source": "com.juanmatoro.playtrivial.app-main-42:/drawable/ic_play.xml"
+    },
+    {
+        "merged": "com.juanmatoro.playtrivial.app-debug-40:/drawable_ic_replay.xml.flat",
+        "source": "com.juanmatoro.playtrivial.app-main-42:/drawable/ic_replay.xml"
+    },
+    {
+        "merged": "com.juanmatoro.playtrivial.app-debug-40:/drawable_ic_soccer_ball.xml.flat",
+        "source": "com.juanmatoro.playtrivial.app-main-42:/drawable/ic_soccer_ball.xml"
+    },
+    {
+        "merged": "com.juanmatoro.playtrivial.app-debug-40:/drawable_ic_add.xml.flat",
+        "source": "com.juanmatoro.playtrivial.app-main-42:/drawable/ic_add.xml"
+    },
+    {
+        "merged": "com.juanmatoro.playtrivial.app-debug-40:/drawable_ic_remove.xml.flat",
+        "source": "com.juanmatoro.playtrivial.app-main-42:/drawable/ic_remove.xml"
+    },
+    {
+        "merged": "com.juanmatoro.playtrivial.app-debug-40:/layout_activity_game.xml.flat",
+        "source": "com.juanmatoro.playtrivial.app-main-42:/layout/activity_game.xml"
+    },
+    {
+        "merged": "com.juanmatoro.playtrivial.app-debug-40:/drawable_ic_launcher_foreground.xml.flat",
+        "source": "com.juanmatoro.playtrivial.app-main-42:/drawable/ic_launcher_foreground.xml"
+    },
+    {
+        "merged": "com.juanmatoro.playtrivial.app-debug-40:/drawable_ic_players.xml.flat",
+        "source": "com.juanmatoro.playtrivial.app-main-42:/drawable/ic_players.xml"
+    },
+    {
+        "merged": "com.juanmatoro.playtrivial.app-debug-40:/drawable_ic_film.xml.flat",
+        "source": "com.juanmatoro.playtrivial.app-main-42:/drawable/ic_film.xml"
+    },
+    {
+        "merged": "com.juanmatoro.playtrivial.app-debug-40:/xml_data_extraction_rules.xml.flat",
+        "source": "com.juanmatoro.playtrivial.app-main-42:/xml/data_extraction_rules.xml"
+    },
+    {
+        "merged": "com.juanmatoro.playtrivial.app-debug-40:/drawable_ic_dice.xml.flat",
+        "source": "com.juanmatoro.playtrivial.app-main-42:/drawable/ic_dice.xml"
+    },
+    {
+        "merged": "com.juanmatoro.playtrivial.app-debug-40:/drawable_ic_question_mark.xml.flat",
+        "source": "com.juanmatoro.playtrivial.app-main-42:/drawable/ic_question_mark.xml"
+    },
+    {
+        "merged": "com.juanmatoro.playtrivial.app-debug-40:/drawable_ic_columns.xml.flat",
+        "source": "com.juanmatoro.playtrivial.app-main-42:/drawable/ic_columns.xml"
+    },
+    {
+        "merged": "com.juanmatoro.playtrivial.app-debug-40:/xml_backup_rules.xml.flat",
+        "source": "com.juanmatoro.playtrivial.app-main-42:/xml/backup_rules.xml"
+    },
+    {
+        "merged": "com.juanmatoro.playtrivial.app-debug-40:/mipmap-anydpi_ic_launcher.xml.flat",
+        "source": "com.juanmatoro.playtrivial.app-main-42:/mipmap-anydpi/ic_launcher.xml"
+    },
+    {
+        "merged": "com.juanmatoro.playtrivial.app-debug-40:/layout_activity_players.xml.flat",
+        "source": "com.juanmatoro.playtrivial.app-main-42:/layout/activity_players.xml"
+    },
+    {
+        "merged": "com.juanmatoro.playtrivial.app-debug-40:/layout_item_category_stats.xml.flat",
+        "source": "com.juanmatoro.playtrivial.app-main-42:/layout/item_category_stats.xml"
+    },
+    {
+        "merged": "com.juanmatoro.playtrivial.app-debug-40:/layout_item_answer.xml.flat",
+        "source": "com.juanmatoro.playtrivial.app-main-42:/layout/item_answer.xml"
+    },
+    {
+        "merged": "com.juanmatoro.playtrivial.app-debug-40:/drawable_ic_trophy.xml.flat",
+        "source": "com.juanmatoro.playtrivial.app-main-42:/drawable/ic_trophy.xml"
+    }
+]

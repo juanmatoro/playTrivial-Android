@@ -1,0 +1,26 @@
+[
+    {
+        "merged": "com.juanmatoro.playtrivial.app-mergeDebugResources-39:/layout/item_answer.xml",
+        "source": "com.juanmatoro.playtrivial.app-main-42:/layout/item_answer.xml"
+    },
+    {
+        "merged": "com.juanmatoro.playtrivial.app-mergeDebugResources-39:/layout/item_player_header.xml",
+        "source": "com.juanmatoro.playtrivial.app-main-42:/layout/item_player_header.xml"
+    },
+    {
+        "merged": "com.juanmatoro.playtrivial.app-mergeDebugResources-39:/layout/item_category_stats.xml",
+        "source": "com.juanmatoro.playtrivial.app-main-42:/layout/item_category_stats.xml"
+    },
+    {
+        "merged": "com.juanmatoro.playtrivial.app-mergeDebugResources-39:/layout/activity_game.xml",
+        "source": "com.juanmatoro.playtrivial.app-main-42:/layout/activity_game.xml"
+    },
+    {
+        "merged": "com.juanmatoro.playtrivial.app-mergeDebugResources-39:/layout/activity_victory.xml",
+        "source": "com.juanmatoro.playtrivial.app-main-42:/layout/activity_victory.xml"
+    },
+    {
+        "merged": "com.juanmatoro.playtrivial.app-mergeDebugResources-39:/layout/activity_players.xml",
+        "source": "com.juanmatoro.playtrivial.app-main-42:/layout/activity_players.xml"
+    }
+]
