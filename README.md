@@ -349,7 +349,7 @@ Las categorías viajan siempre como su `id` entero (0 Geografía … 5 Deportes)
 - Toda la lógica corre en el hilo principal; la red va en `Dispatchers.IO`: una corrutina lectora por conexión y un canal por socket para que las escrituras no se mezclen (`PeerConnection`). El estado se publica con `StateFlow` (`lobby`, `snapshot`, `closedReason`).
 - Durante la búsqueda se adquiere un `MulticastLock`. Al salir de la sala o terminar se desregistra el servicio, se para la búsqueda y se cierran los sockets.
 
-**Cómo probarlo.** Hacen falta dos dispositivos en la misma Wi‑Fi sin «aislamiento de clientes» (las redes de invitados suelen bloquear mDNS). Los emuladores de Android no ven el mDNS de la red real: usa móviles físicos, o un móvil Android y el simulador de iOS en un Mac de la misma Wi‑Fi. En un dispositivo: **Jugar en red ▸ Crear partida**; en el otro, escribe el código y pulsa **Unirse**. Los tests unitarios (`./gradlew testDebugUnitTest`) comprueban el snapshot de ejemplo del protocolo, el framing con emoji y la lógica del anfitrión.
+**Cómo probarlo.** Hacen falta dos dispositivos en la misma Wi‑Fi sin «aislamiento de clientes» (las redes de invitados suelen bloquear mDNS). Un emulador de Android puede **unirse** a una partida del simulador de iOS o de otro dispositivo de la red del Mac, pero **no puede hacer de anfitrión**: anuncia su dirección NAT interna (10.0.2.x), que nadie más alcanza. Para probar Android como anfitrión usa un móvil físico en la misma Wi‑Fi que el Mac. En un dispositivo: **Jugar en red ▸ Crear partida**; en el otro, escribe el código y pulsa **Unirse**. Los tests unitarios (`./gradlew testDebugUnitTest`) comprueban el snapshot de ejemplo del protocolo, el framing con emoji y la lógica del anfitrión.
 
 ---
 
