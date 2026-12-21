@@ -389,8 +389,35 @@ fun next(playerName: String, category: Category): Question {
 7. Con **Salir** puedes abandonar la partida, guardándola para continuarla más tarde o sin guardar.
 8. Con **Jugar en red** puedes jugar con otros dispositivos (iPhone o Android) conectados a la misma Wi‑Fi: uno crea la partida y comparte el código de 4 cifras, y los demás se unen con él.
 
+### Más preguntas con The Trivia API (estudio previo)
+
+[The Trivia API](https://the-trivia-api.com/docs/) es una API REST de preguntas que podría ampliar el banco local de 42 preguntas. Lo revisamos el 21-12-2026 y esto es lo que hay que saber antes de usarla:
+
+- **Qué ofrece:** unas 15.500 preguntas aprobadas en 10 categorías (`geography`, `arts_and_literature`, `history`, `film_and_tv`, `music`, `science`, `sport_and_leisure`, `society_and_culture`, `food_and_drink`, `general_knowledge`), tres dificultades, etiquetas temáticas y campos extra como `hint` y `explanation`.
+- **Petición:** `GET https://the-trivia-api.com/v2/questions?limit=50&categories=history&difficulties=easy`. Límites: 50 preguntas por petición y 20 peticiones cada 5 s por IP sin clave (100 con clave).
+- **Formato de cada pregunta:** `question.text`, `correctAnswer` e `incorrectAnswers` (3). Basta barajar las 4 respuestas y guardar el índice de la correcta para construir nuestro modelo `Question`.
+- **Idioma:** sin clave solo hay preguntas en **inglés**. Las preguntas en **español** (`language=es`) requieren una clave de API con el plan de pago «Complete» (el precio se consulta en su panel). La documentación no aclara si las traducciones son automáticas o revisadas: hay que probar la calidad antes de pagar.
+- **Licencia:** Creative Commons BY-NC 4.0. Gratis para uso no comercial con atribución; el uso comercial requiere suscripción.
+
+**Cómo encajaría en la app:**
+
+| Nuestra categoría | Categorías de la API |
+|---|---|
+| Geografía | `geography` |
+| Arte y Literatura | `arts_and_literature` |
+| Historia | `history` |
+| Entretenimiento | `film_and_tv` + `music` |
+| Ciencias y Naturaleza | `science` |
+| Deportes y Pasatiempos | `sport_and_leisure` |
+
+- Al empezar la partida se descargarían hasta 50 preguntas por categoría y se guardarían en caché; sin conexión se usaría el banco local.
+- En la **partida en red** solo el anfitrión necesita internet: ya envía el texto completo de cada pregunta en el snapshot, así que el protocolo iOS–Android no cambia.
+- El historial de preguntas por jugador (paso 16) sigue valiendo, porque compara por texto. El endpoint de sesiones de la API no hace falta.
+- La clave de API iría fuera del repo (`local.properties` en Android, `xcconfig` en iOS) y habría que añadir la atribución a The Trivia API en la app.
+
 ## Próximos pasos
 
+- Ampliar el banco de preguntas con The Trivia API (ver el estudio previo), si la calidad del español compensa el plan de pago.
 - Guardar un histórico de partidas.
 - Guardar automáticamente después de cada respuesta.
 - Permitir escribir el nombre de cada jugador.
