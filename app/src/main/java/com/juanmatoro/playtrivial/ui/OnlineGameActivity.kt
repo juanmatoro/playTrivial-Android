@@ -66,10 +66,17 @@ class OnlineGameActivity : AppCompatActivity() {
         setSupportActionBar(binding.toolbar)
         supportActionBar?.subtitle = getString(R.string.you_are, myName.orEmpty())
 
+        // El padding del layout se conserva y se le suma lo que ocupen las barras del sistema,
+        // para que el botón de abajo no quede pegado a la barra de navegación ni tapado por ella
+        val basePadding = binding.content.paddingBottom
         ViewCompat.setOnApplyWindowInsetsListener(binding.root) { _, insets ->
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
             binding.appBar.updatePadding(top = bars.top, left = bars.left, right = bars.right)
-            binding.content.updatePadding(left = bars.left, right = bars.right, bottom = bars.bottom)
+            binding.content.updatePadding(
+                left = basePadding + bars.left,
+                right = basePadding + bars.right,
+                bottom = basePadding + bars.bottom
+            )
             insets
         }
 

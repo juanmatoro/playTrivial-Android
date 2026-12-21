@@ -48,10 +48,15 @@ class PlayersActivity : AppCompatActivity() {
         binding = ActivityPlayersBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        val basePadding = binding.content.paddingBottom
         ViewCompat.setOnApplyWindowInsetsListener(binding.root) { _, insets ->
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
             binding.appBar.updatePadding(top = bars.top, left = bars.left, right = bars.right)
-            binding.content.updatePadding(left = bars.left, right = bars.right, bottom = bars.bottom)
+            binding.content.updatePadding(
+                left = basePadding + bars.left,
+                right = basePadding + bars.right,
+                bottom = basePadding + bars.bottom
+            )
             insets
         }
 
