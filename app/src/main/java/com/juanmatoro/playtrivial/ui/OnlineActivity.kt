@@ -1,6 +1,7 @@
 package com.juanmatoro.playtrivial.ui
 
 import android.content.pm.PackageManager
+import android.content.Intent
 import android.os.Build
 import android.os.Bundle
 import androidx.activity.result.contract.ActivityResultContracts
@@ -44,6 +45,7 @@ class OnlineActivity : AppCompatActivity() {
     private var observeJob: Job? = null
 
     // Desde Android 17 hace falta permiso de red local; se guarda lo que se iba a hacer
+    private var hasStartedGame = false
     private var pendingAction: (() -> Unit)? = null
     private val permissionLauncher = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         val action = pendingAction
@@ -151,8 +153,8 @@ class OnlineActivity : AppCompatActivity() {
     private fun startClicked() {
         val session = session ?: return
         if (!session.isHost || session.players.size < 2) return
-        session.isGameStarted = true
-        // La partida en sí llega en la siguiente fase
+        // Los tiempos elegidos en "Nueva partida" valen para todos los jugadores
+        session.startGame(timeLimit, questionTimeLimit)
     }
 
     // MARK: - Sesión
@@ -205,7 +207,9 @@ class OnlineActivity : AppCompatActivity() {
     }
 
     private fun goToGame() {
-        // Pantalla de juego en red: siguiente fase
+        if (hasStartedGame) return
+        hasStartedGame = true
+        startActivity(Intent(this, OnlineGameActivity::class.java))
     }
 
     private fun showError(message: String) {

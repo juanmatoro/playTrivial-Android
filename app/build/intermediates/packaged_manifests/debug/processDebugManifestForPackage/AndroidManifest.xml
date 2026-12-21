@@ -72,6 +72,12 @@
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
+        <!-- Pantalla de juego de la partida en red (anfitrión e invitados) -->
+        <activity
+            android:name="com.juanmatoro.playtrivial.ui.OnlineGameActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize"
+            android:exported="false" />
         <activity
             android:name="com.juanmatoro.playtrivial.ui.VictoryActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize"

@@ -35,6 +35,7 @@ int drawable ic_replay 0x0
 int drawable ic_soccer_ball 0x0
 int drawable ic_trophy 0x0
 int drawable ic_wifi 0x0
+int id actionButton 0x0
 int id action_exit 0x0
 int id answerLabel 0x0
 int id answersList 0x0
@@ -72,6 +73,7 @@ int id questionLabel 0x0
 int id questionTimeButton 0x0
 int id questionTimeRow 0x0
 int id questionTimerLabel 0x0
+int id resultLabel 0x0
 int id rollDiceButton 0x0
 int id root 0x0
 int id scroll 0x0
@@ -86,6 +88,7 @@ int id toolbar 0x0
 int id wrongLabel 0x0
 int layout activity_game 0x0
 int layout activity_online 0x0
+int layout activity_online_game 0x0
 int layout activity_players 0x0
 int layout activity_victory 0x0
 int layout item_answer 0x0
@@ -96,6 +99,7 @@ int mipmap ic_launcher 0x0
 int mipmap ic_launcher_round 0x0
 int string accept 0x0
 int string app_name 0x0
+int string back_to_start 0x0
 int string cancel 0x0
 int string cheese_already_won 0x0
 int string cheese_won 0x0
@@ -110,9 +114,13 @@ int string create_game 0x0
 int string exit 0x0
 int string exit_message_can_save 0x0
 int string exit_message_cannot_save 0x0
+int string exit_online_guest_message 0x0
+int string exit_online_host_message 0x0
+int string exit_online_title 0x0
 int string exit_title 0x0
 int string exit_without_saving 0x0
 int string game_duration 0x0
+int string game_over_title 0x0
 int string game_timer 0x0
 int string game_title 0x0
 int string invalid_code 0x0
@@ -161,11 +169,15 @@ int string time_up_single_subtitle 0x0
 int string time_up_title 0x0
 int string time_up_winner_subtitle 0x0
 int string turn_of 0x0
+int string waiting_for 0x0
 int string waiting_for_host 0x0
+int string waiting_for_roll 0x0
 int string wrong_count 0x0
 int string wrong_title 0x0
+int string you_are 0x0
 int string you_won 0x0
 int string you_won_subtitle 0x0
+int string your_turn 0x0
 int style Base_Theme_PlayTrivial 0x0
 int style Theme_PlayTrivial 0x0
 int xml backup_rules 0x0

@@ -1,7 +1,6 @@
 package com.juanmatoro.playtrivial.ui
 
 import android.content.Intent
-import android.graphics.Color
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
@@ -31,8 +30,6 @@ import com.juanmatoro.playtrivial.data.Question
 import com.juanmatoro.playtrivial.data.SavedGame
 import com.juanmatoro.playtrivial.data.TrivialRepository
 import com.juanmatoro.playtrivial.databinding.ActivityGameBinding
-import com.juanmatoro.playtrivial.utils.setCapsule
-import com.juanmatoro.playtrivial.utils.setCircle
 
 /** Pantalla de juego: tirar el dado, responder y repartir los turnos. */
 class GameActivity : AppCompatActivity() {
@@ -179,42 +176,13 @@ class GameActivity : AppCompatActivity() {
         startTurn()
     }
 
-    /**
-     * Muestra la categoría actual como una etiqueta informativa (no pulsable).
-     * Sin categoría se ve como una etiqueta gris; con categoría se rellena con su color.
-     */
     private fun showCategory(category: Category?) {
-        if (category != null) {
-            binding.categoryView.setCapsule(ContextCompat.getColor(this, category.colorRes))
-            binding.categoryImageView.setImageResource(category.iconRes)
-            binding.categoryImageView.setColorFilter(Color.WHITE)
-            binding.categoryLabel.text = category.displayName
-            binding.categoryLabel.setTextColor(Color.WHITE)
-        } else {
-            val fill = MaterialColors.getColor(binding.root, com.google.android.material.R.attr.colorSurfaceVariant)
-            val onFill = MaterialColors.getColor(binding.root, com.google.android.material.R.attr.colorOnSurfaceVariant)
-            binding.categoryView.setCapsule(fill)
-            binding.categoryImageView.setImageResource(R.drawable.ic_question_mark)
-            binding.categoryImageView.setColorFilter(onFill)
-            binding.categoryLabel.text = getString(R.string.no_category)
-            binding.categoryLabel.setTextColor(onFill)
-        }
+        GameBoard.showCategory(binding.categoryView, binding.categoryImageView, binding.categoryLabel, category)
     }
 
     /** Muestra los quesitos del jugador que tiene el turno. */
     private fun updateCheeses() {
-        for (i in 0 until binding.cheesesRow.childCount) {
-            val cheeseView = binding.cheesesRow.getChildAt(i)
-            // El tag de cada vista coincide con el ordinal de su categoría
-            val category = Category.entries[cheeseView.tag.toString().toInt()]
-            val color = ContextCompat.getColor(this, category.colorRes)
-            if (currentPlayer.wonCategories.contains(category)) {
-                cheeseView.setCircle(fillColor = color, strokeColor = color, strokeWidthDp = 0f)
-            } else {
-                cheeseView.setCircle(fillColor = null, strokeColor = color, strokeWidthDp = 2f)
-            }
-            cheeseView.contentDescription = category.displayName
-        }
+        GameBoard.updateCheeses(binding.cheesesRow, currentPlayer.wonCategories)
     }
 
     // MARK: - Acciones

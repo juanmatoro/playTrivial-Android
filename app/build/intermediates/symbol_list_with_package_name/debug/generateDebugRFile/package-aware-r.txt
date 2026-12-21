@@ -36,6 +36,7 @@ drawable ic_replay
 drawable ic_soccer_ball
 drawable ic_trophy
 drawable ic_wifi
+id actionButton
 id action_exit
 id answerLabel
 id answersList
@@ -73,6 +74,7 @@ id questionLabel
 id questionTimeButton
 id questionTimeRow
 id questionTimerLabel
+id resultLabel
 id rollDiceButton
 id root
 id scroll
@@ -87,6 +89,7 @@ id toolbar
 id wrongLabel
 layout activity_game
 layout activity_online
+layout activity_online_game
 layout activity_players
 layout activity_victory
 layout item_answer
@@ -97,6 +100,7 @@ mipmap ic_launcher
 mipmap ic_launcher_round
 string accept
 string app_name
+string back_to_start
 string cancel
 string cheese_already_won
 string cheese_won
@@ -111,9 +115,13 @@ string create_game
 string exit
 string exit_message_can_save
 string exit_message_cannot_save
+string exit_online_guest_message
+string exit_online_host_message
+string exit_online_title
 string exit_title
 string exit_without_saving
 string game_duration
+string game_over_title
 string game_timer
 string game_title
 string invalid_code
@@ -162,11 +170,15 @@ string time_up_single_subtitle
 string time_up_title
 string time_up_winner_subtitle
 string turn_of
+string waiting_for
 string waiting_for_host
+string waiting_for_roll
 string wrong_count
 string wrong_title
+string you_are
 string you_won
 string you_won_subtitle
+string your_turn
 style Base_Theme_PlayTrivial
 style Theme_PlayTrivial
 xml backup_rules

@@ -46,7 +46,7 @@
 30-->[androidx.core:core:1.19.1] /Users/Mananas/.gradle/caches/9.6.0/transforms/248220a5680167fc21b753dcacb0bfe9/transformed/core-1.19.1/AndroidManifest.xml:26:22-94
 31
 32    <application
-32-->/Users/Mananas/Develops/playTrivial-Android/app/src/main/AndroidManifest.xml:15:5-55:19
+32-->/Users/Mananas/Develops/playTrivial-Android/app/src/main/AndroidManifest.xml:15:5-61:19
 33        android:allowBackup="true"
 33-->/Users/Mananas/Develops/playTrivial-Android/app/src/main/AndroidManifest.xml:16:9-35
 34        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
@@ -116,80 +116,90 @@
 73-->/Users/Mananas/Develops/playTrivial-Android/app/src/main/AndroidManifest.xml:48:13-37
 74            android:windowSoftInputMode="adjustResize" />
 74-->/Users/Mananas/Develops/playTrivial-Android/app/src/main/AndroidManifest.xml:49:13-55
-75        <activity
-75-->/Users/Mananas/Develops/playTrivial-Android/app/src/main/AndroidManifest.xml:51:9-54:40
-76            android:name="com.juanmatoro.playtrivial.ui.VictoryActivity"
-76-->/Users/Mananas/Develops/playTrivial-Android/app/src/main/AndroidManifest.xml:52:13-47
-77            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize"
-77-->/Users/Mananas/Develops/playTrivial-Android/app/src/main/AndroidManifest.xml:53:13-91
-78            android:exported="false" />
-78-->/Users/Mananas/Develops/playTrivial-Android/app/src/main/AndroidManifest.xml:54:13-37
-79
-80        <provider
-80-->[androidx.emoji2:emoji2:1.3.0] /Users/Mananas/.gradle/caches/9.6.0/transforms/2ff109169874ab5b525ddc88eff20783/transformed/emoji2-1.3.0/AndroidManifest.xml:24:9-32:20
-81            android:name="androidx.startup.InitializationProvider"
-81-->[androidx.emoji2:emoji2:1.3.0] /Users/Mananas/.gradle/caches/9.6.0/transforms/2ff109169874ab5b525ddc88eff20783/transformed/emoji2-1.3.0/AndroidManifest.xml:25:13-67
-82            android:authorities="com.juanmatoro.playtrivial.androidx-startup"
-82-->[androidx.emoji2:emoji2:1.3.0] /Users/Mananas/.gradle/caches/9.6.0/transforms/2ff109169874ab5b525ddc88eff20783/transformed/emoji2-1.3.0/AndroidManifest.xml:26:13-68
-83            android:exported="false" >
-83-->[androidx.emoji2:emoji2:1.3.0] /Users/Mananas/.gradle/caches/9.6.0/transforms/2ff109169874ab5b525ddc88eff20783/transformed/emoji2-1.3.0/AndroidManifest.xml:27:13-37
-84            <meta-data
-84-->[androidx.emoji2:emoji2:1.3.0] /Users/Mananas/.gradle/caches/9.6.0/transforms/2ff109169874ab5b525ddc88eff20783/transformed/emoji2-1.3.0/AndroidManifest.xml:29:13-31:52
-85                android:name="androidx.emoji2.text.EmojiCompatInitializer"
-85-->[androidx.emoji2:emoji2:1.3.0] /Users/Mananas/.gradle/caches/9.6.0/transforms/2ff109169874ab5b525ddc88eff20783/transformed/emoji2-1.3.0/AndroidManifest.xml:30:17-75
-86                android:value="androidx.startup" />
-86-->[androidx.emoji2:emoji2:1.3.0] /Users/Mananas/.gradle/caches/9.6.0/transforms/2ff109169874ab5b525ddc88eff20783/transformed/emoji2-1.3.0/AndroidManifest.xml:31:17-49
-87            <meta-data
-87-->[androidx.lifecycle:lifecycle-process:2.10.0] /Users/Mananas/.gradle/caches/9.6.0/transforms/e3d9c64f84929a7e54667c841b7d3339/transformed/lifecycle-process-2.10.0/AndroidManifest.xml:29:13-31:52
-88                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
-88-->[androidx.lifecycle:lifecycle-process:2.10.0] /Users/Mananas/.gradle/caches/9.6.0/transforms/e3d9c64f84929a7e54667c841b7d3339/transformed/lifecycle-process-2.10.0/AndroidManifest.xml:30:17-78
-89                android:value="androidx.startup" />
-89-->[androidx.lifecycle:lifecycle-process:2.10.0] /Users/Mananas/.gradle/caches/9.6.0/transforms/e3d9c64f84929a7e54667c841b7d3339/transformed/lifecycle-process-2.10.0/AndroidManifest.xml:31:17-49
+75
+76        <!-- Pantalla de juego de la partida en red (anfitrión e invitados) -->
+77        <activity
+77-->/Users/Mananas/Develops/playTrivial-Android/app/src/main/AndroidManifest.xml:52:9-55:40
+78            android:name="com.juanmatoro.playtrivial.ui.OnlineGameActivity"
+78-->/Users/Mananas/Develops/playTrivial-Android/app/src/main/AndroidManifest.xml:53:13-50
+79            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize"
+79-->/Users/Mananas/Develops/playTrivial-Android/app/src/main/AndroidManifest.xml:54:13-91
+80            android:exported="false" />
+80-->/Users/Mananas/Develops/playTrivial-Android/app/src/main/AndroidManifest.xml:55:13-37
+81        <activity
+81-->/Users/Mananas/Develops/playTrivial-Android/app/src/main/AndroidManifest.xml:57:9-60:40
+82            android:name="com.juanmatoro.playtrivial.ui.VictoryActivity"
+82-->/Users/Mananas/Develops/playTrivial-Android/app/src/main/AndroidManifest.xml:58:13-47
+83            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize"
+83-->/Users/Mananas/Develops/playTrivial-Android/app/src/main/AndroidManifest.xml:59:13-91
+84            android:exported="false" />
+84-->/Users/Mananas/Develops/playTrivial-Android/app/src/main/AndroidManifest.xml:60:13-37
+85
+86        <provider
+86-->[androidx.emoji2:emoji2:1.3.0] /Users/Mananas/.gradle/caches/9.6.0/transforms/2ff109169874ab5b525ddc88eff20783/transformed/emoji2-1.3.0/AndroidManifest.xml:24:9-32:20
+87            android:name="androidx.startup.InitializationProvider"
+87-->[androidx.emoji2:emoji2:1.3.0] /Users/Mananas/.gradle/caches/9.6.0/transforms/2ff109169874ab5b525ddc88eff20783/transformed/emoji2-1.3.0/AndroidManifest.xml:25:13-67
+88            android:authorities="com.juanmatoro.playtrivial.androidx-startup"
+88-->[androidx.emoji2:emoji2:1.3.0] /Users/Mananas/.gradle/caches/9.6.0/transforms/2ff109169874ab5b525ddc88eff20783/transformed/emoji2-1.3.0/AndroidManifest.xml:26:13-68
+89            android:exported="false" >
+89-->[androidx.emoji2:emoji2:1.3.0] /Users/Mananas/.gradle/caches/9.6.0/transforms/2ff109169874ab5b525ddc88eff20783/transformed/emoji2-1.3.0/AndroidManifest.xml:27:13-37
 90            <meta-data
-90-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/Mananas/.gradle/caches/9.6.0/transforms/a1324df90fcd3723e274ead7f8bd6724/transformed/profileinstaller-1.4.0/AndroidManifest.xml:29:13-31:52
-91                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
-91-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/Mananas/.gradle/caches/9.6.0/transforms/a1324df90fcd3723e274ead7f8bd6724/transformed/profileinstaller-1.4.0/AndroidManifest.xml:30:17-85
+90-->[androidx.emoji2:emoji2:1.3.0] /Users/Mananas/.gradle/caches/9.6.0/transforms/2ff109169874ab5b525ddc88eff20783/transformed/emoji2-1.3.0/AndroidManifest.xml:29:13-31:52
+91                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+91-->[androidx.emoji2:emoji2:1.3.0] /Users/Mananas/.gradle/caches/9.6.0/transforms/2ff109169874ab5b525ddc88eff20783/transformed/emoji2-1.3.0/AndroidManifest.xml:30:17-75
 92                android:value="androidx.startup" />
-92-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/Mananas/.gradle/caches/9.6.0/transforms/a1324df90fcd3723e274ead7f8bd6724/transformed/profileinstaller-1.4.0/AndroidManifest.xml:31:17-49
-93        </provider>
-94
-95        <receiver
-95-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/Mananas/.gradle/caches/9.6.0/transforms/a1324df90fcd3723e274ead7f8bd6724/transformed/profileinstaller-1.4.0/AndroidManifest.xml:34:9-52:20
-96            android:name="androidx.profileinstaller.ProfileInstallReceiver"
-96-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/Mananas/.gradle/caches/9.6.0/transforms/a1324df90fcd3723e274ead7f8bd6724/transformed/profileinstaller-1.4.0/AndroidManifest.xml:35:13-76
-97            android:directBootAware="false"
-97-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/Mananas/.gradle/caches/9.6.0/transforms/a1324df90fcd3723e274ead7f8bd6724/transformed/profileinstaller-1.4.0/AndroidManifest.xml:36:13-44
-98            android:enabled="true"
-98-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/Mananas/.gradle/caches/9.6.0/transforms/a1324df90fcd3723e274ead7f8bd6724/transformed/profileinstaller-1.4.0/AndroidManifest.xml:37:13-35
-99            android:exported="true"
-99-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/Mananas/.gradle/caches/9.6.0/transforms/a1324df90fcd3723e274ead7f8bd6724/transformed/profileinstaller-1.4.0/AndroidManifest.xml:38:13-36
-100            android:permission="android.permission.DUMP" >
-100-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/Mananas/.gradle/caches/9.6.0/transforms/a1324df90fcd3723e274ead7f8bd6724/transformed/profileinstaller-1.4.0/AndroidManifest.xml:39:13-57
-101            <intent-filter>
-101-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/Mananas/.gradle/caches/9.6.0/transforms/a1324df90fcd3723e274ead7f8bd6724/transformed/profileinstaller-1.4.0/AndroidManifest.xml:40:13-42:29
-102                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
-102-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/Mananas/.gradle/caches/9.6.0/transforms/a1324df90fcd3723e274ead7f8bd6724/transformed/profileinstaller-1.4.0/AndroidManifest.xml:41:17-91
-102-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/Mananas/.gradle/caches/9.6.0/transforms/a1324df90fcd3723e274ead7f8bd6724/transformed/profileinstaller-1.4.0/AndroidManifest.xml:41:25-88
-103            </intent-filter>
-104            <intent-filter>
-104-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/Mananas/.gradle/caches/9.6.0/transforms/a1324df90fcd3723e274ead7f8bd6724/transformed/profileinstaller-1.4.0/AndroidManifest.xml:43:13-45:29
-105                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
-105-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/Mananas/.gradle/caches/9.6.0/transforms/a1324df90fcd3723e274ead7f8bd6724/transformed/profileinstaller-1.4.0/AndroidManifest.xml:44:17-85
-105-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/Mananas/.gradle/caches/9.6.0/transforms/a1324df90fcd3723e274ead7f8bd6724/transformed/profileinstaller-1.4.0/AndroidManifest.xml:44:25-82
-106            </intent-filter>
+92-->[androidx.emoji2:emoji2:1.3.0] /Users/Mananas/.gradle/caches/9.6.0/transforms/2ff109169874ab5b525ddc88eff20783/transformed/emoji2-1.3.0/AndroidManifest.xml:31:17-49
+93            <meta-data
+93-->[androidx.lifecycle:lifecycle-process:2.10.0] /Users/Mananas/.gradle/caches/9.6.0/transforms/e3d9c64f84929a7e54667c841b7d3339/transformed/lifecycle-process-2.10.0/AndroidManifest.xml:29:13-31:52
+94                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+94-->[androidx.lifecycle:lifecycle-process:2.10.0] /Users/Mananas/.gradle/caches/9.6.0/transforms/e3d9c64f84929a7e54667c841b7d3339/transformed/lifecycle-process-2.10.0/AndroidManifest.xml:30:17-78
+95                android:value="androidx.startup" />
+95-->[androidx.lifecycle:lifecycle-process:2.10.0] /Users/Mananas/.gradle/caches/9.6.0/transforms/e3d9c64f84929a7e54667c841b7d3339/transformed/lifecycle-process-2.10.0/AndroidManifest.xml:31:17-49
+96            <meta-data
+96-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/Mananas/.gradle/caches/9.6.0/transforms/a1324df90fcd3723e274ead7f8bd6724/transformed/profileinstaller-1.4.0/AndroidManifest.xml:29:13-31:52
+97                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+97-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/Mananas/.gradle/caches/9.6.0/transforms/a1324df90fcd3723e274ead7f8bd6724/transformed/profileinstaller-1.4.0/AndroidManifest.xml:30:17-85
+98                android:value="androidx.startup" />
+98-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/Mananas/.gradle/caches/9.6.0/transforms/a1324df90fcd3723e274ead7f8bd6724/transformed/profileinstaller-1.4.0/AndroidManifest.xml:31:17-49
+99        </provider>
+100
+101        <receiver
+101-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/Mananas/.gradle/caches/9.6.0/transforms/a1324df90fcd3723e274ead7f8bd6724/transformed/profileinstaller-1.4.0/AndroidManifest.xml:34:9-52:20
+102            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+102-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/Mananas/.gradle/caches/9.6.0/transforms/a1324df90fcd3723e274ead7f8bd6724/transformed/profileinstaller-1.4.0/AndroidManifest.xml:35:13-76
+103            android:directBootAware="false"
+103-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/Mananas/.gradle/caches/9.6.0/transforms/a1324df90fcd3723e274ead7f8bd6724/transformed/profileinstaller-1.4.0/AndroidManifest.xml:36:13-44
+104            android:enabled="true"
+104-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/Mananas/.gradle/caches/9.6.0/transforms/a1324df90fcd3723e274ead7f8bd6724/transformed/profileinstaller-1.4.0/AndroidManifest.xml:37:13-35
+105            android:exported="true"
+105-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/Mananas/.gradle/caches/9.6.0/transforms/a1324df90fcd3723e274ead7f8bd6724/transformed/profileinstaller-1.4.0/AndroidManifest.xml:38:13-36
+106            android:permission="android.permission.DUMP" >
+106-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/Mananas/.gradle/caches/9.6.0/transforms/a1324df90fcd3723e274ead7f8bd6724/transformed/profileinstaller-1.4.0/AndroidManifest.xml:39:13-57
 107            <intent-filter>
-107-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/Mananas/.gradle/caches/9.6.0/transforms/a1324df90fcd3723e274ead7f8bd6724/transformed/profileinstaller-1.4.0/AndroidManifest.xml:46:13-48:29
-108                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
-108-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/Mananas/.gradle/caches/9.6.0/transforms/a1324df90fcd3723e274ead7f8bd6724/transformed/profileinstaller-1.4.0/AndroidManifest.xml:47:17-88
-108-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/Mananas/.gradle/caches/9.6.0/transforms/a1324df90fcd3723e274ead7f8bd6724/transformed/profileinstaller-1.4.0/AndroidManifest.xml:47:25-85
+107-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/Mananas/.gradle/caches/9.6.0/transforms/a1324df90fcd3723e274ead7f8bd6724/transformed/profileinstaller-1.4.0/AndroidManifest.xml:40:13-42:29
+108                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+108-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/Mananas/.gradle/caches/9.6.0/transforms/a1324df90fcd3723e274ead7f8bd6724/transformed/profileinstaller-1.4.0/AndroidManifest.xml:41:17-91
+108-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/Mananas/.gradle/caches/9.6.0/transforms/a1324df90fcd3723e274ead7f8bd6724/transformed/profileinstaller-1.4.0/AndroidManifest.xml:41:25-88
 109            </intent-filter>
 110            <intent-filter>
-110-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/Mananas/.gradle/caches/9.6.0/transforms/a1324df90fcd3723e274ead7f8bd6724/transformed/profileinstaller-1.4.0/AndroidManifest.xml:49:13-51:29
-111                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
-111-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/Mananas/.gradle/caches/9.6.0/transforms/a1324df90fcd3723e274ead7f8bd6724/transformed/profileinstaller-1.4.0/AndroidManifest.xml:50:17-95
-111-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/Mananas/.gradle/caches/9.6.0/transforms/a1324df90fcd3723e274ead7f8bd6724/transformed/profileinstaller-1.4.0/AndroidManifest.xml:50:25-92
+110-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/Mananas/.gradle/caches/9.6.0/transforms/a1324df90fcd3723e274ead7f8bd6724/transformed/profileinstaller-1.4.0/AndroidManifest.xml:43:13-45:29
+111                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+111-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/Mananas/.gradle/caches/9.6.0/transforms/a1324df90fcd3723e274ead7f8bd6724/transformed/profileinstaller-1.4.0/AndroidManifest.xml:44:17-85
+111-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/Mananas/.gradle/caches/9.6.0/transforms/a1324df90fcd3723e274ead7f8bd6724/transformed/profileinstaller-1.4.0/AndroidManifest.xml:44:25-82
 112            </intent-filter>
-113        </receiver>
-114    </application>
-115
-116</manifest>
+113            <intent-filter>
+113-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/Mananas/.gradle/caches/9.6.0/transforms/a1324df90fcd3723e274ead7f8bd6724/transformed/profileinstaller-1.4.0/AndroidManifest.xml:46:13-48:29
+114                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+114-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/Mananas/.gradle/caches/9.6.0/transforms/a1324df90fcd3723e274ead7f8bd6724/transformed/profileinstaller-1.4.0/AndroidManifest.xml:47:17-88
+114-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/Mananas/.gradle/caches/9.6.0/transforms/a1324df90fcd3723e274ead7f8bd6724/transformed/profileinstaller-1.4.0/AndroidManifest.xml:47:25-85
+115            </intent-filter>
+116            <intent-filter>
+116-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/Mananas/.gradle/caches/9.6.0/transforms/a1324df90fcd3723e274ead7f8bd6724/transformed/profileinstaller-1.4.0/AndroidManifest.xml:49:13-51:29
+117                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+117-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/Mananas/.gradle/caches/9.6.0/transforms/a1324df90fcd3723e274ead7f8bd6724/transformed/profileinstaller-1.4.0/AndroidManifest.xml:50:17-95
+117-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/Mananas/.gradle/caches/9.6.0/transforms/a1324df90fcd3723e274ead7f8bd6724/transformed/profileinstaller-1.4.0/AndroidManifest.xml:50:25-92
+118            </intent-filter>
+119        </receiver>
+120    </application>
+121
+122</manifest>

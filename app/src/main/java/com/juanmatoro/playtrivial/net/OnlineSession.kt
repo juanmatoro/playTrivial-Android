@@ -93,9 +93,9 @@ class OnlineSession private constructor(
     // Cuando empieza la partida ya no se admiten jugadores nuevos
     var isGameStarted = false
 
-    // Anfitrión: acciones de los invitados (nombre del jugador y mensaje) y desconexiones
-    var onAction: ((String, NetworkMessage) -> Unit)? = null
-    var onPeerDisconnected: ((String) -> Unit)? = null
+    // Anfitrión: lógica de la partida (null hasta que se pulsa "Empezar partida")
+    var hostGame: HostGame? = null
+        private set
 
     val localPlayerName: String?
         get() = _lobby.value.localPlayerName
@@ -191,7 +191,7 @@ class OnlineSession private constructor(
             broadcast(NetworkMessage.lobby(players))
         } else {
             val name = clientNames[peer] ?: return
-            onAction?.invoke(name, message)
+            hostGame?.handle(name, message)
         }
     }
 
@@ -200,7 +200,7 @@ class OnlineSession private constructor(
         val name = clientNames.remove(peer) ?: return
 
         if (isGameStarted) {
-            onPeerDisconnected?.invoke(name)
+            hostGame?.playerDisconnected(name)
         } else {
             // En la sala de espera se libera su sitio y su nombre
             freeNames.add(name)
@@ -216,8 +216,28 @@ class OnlineSession private constructor(
         }
     }
 
+    /** Anfitrión: empieza la partida con los jugadores de la sala y los límites de tiempo elegidos. */
+    fun startGame(timeLimit: Int?, questionTimeLimit: Int?) {
+        if (!isHost || isGameStarted) return
+        isGameStarted = true
+        val game = HostGame(players, timeLimit, questionTimeLimit) { snapshot -> publish(snapshot) }
+        hostGame = game
+        game.start()
+        game.startTimer(scope)
+    }
+
+    /** Anfitrión: acción del jugador local; pasa por la misma lógica que las de los invitados. */
+    fun act(message: NetworkMessage) {
+        val game = hostGame
+        if (game != null) {
+            game.handle(localPlayerName ?: return, message)
+        } else {
+            send(message)
+        }
+    }
+
     /** Anfitrión: publica el estado de la partida para la pantalla local y para los invitados. */
-    fun publish(snapshot: GameSnapshot) {
+    private fun publish(snapshot: GameSnapshot) {
         _snapshot.value = snapshot
         broadcast(NetworkMessage.snapshot(snapshot))
     }
@@ -294,6 +314,7 @@ class OnlineSession private constructor(
     fun disconnect() {
         if (isClosed) return
         isClosed = true
+        hostGame?.stopTimer()
         nsd.release()
         connection?.close()
         connection = null

@@ -2578,6 +2578,7 @@
     <string name="androidx_startup" translatable="false">androidx.startup</string>
     <string name="app_name">playTrivial</string>
     <string name="appbar_scrolling_view_behavior" translatable="false">com.google.android.material.appbar.AppBarLayout$ScrollingViewBehavior</string>
+    <string name="back_to_start">Volver al inicio</string>
     <string name="bottom_sheet_behavior" translatable="false">com.google.android.material.bottomsheet.BottomSheetBehavior</string>
     <string description="A description of an action that a user of an accessibility service can perform to collapse a bottom sheet. [CHAR LIMIT=25]" name="bottomsheet_action_collapse">Collapse</string>
     <string description="A description of an accessibility action to collapse the bottom sheet [CHAR LIMIT=NONE]" name="bottomsheet_action_collapse_description">Collapse the bottom sheet</string>
@@ -2618,12 +2619,16 @@
     <string name="exit">Salir</string>
     <string name="exit_message_can_save">Puedes guardar la partida para continuarla más tarde.</string>
     <string name="exit_message_cannot_save">Responde a la pregunta si quieres guardar la partida.</string>
+    <string name="exit_online_guest_message">Dejarás la partida y se saltarán tus turnos.</string>
+    <string name="exit_online_host_message">La partida terminará para todos los jugadores.</string>
+    <string name="exit_online_title">¿Salir de la partida en red?</string>
     <string name="exit_title">¿Salir de la partida?</string>
     <string name="exit_without_saving">Salir sin guardar</string>
     <string name="exposed_dropdown_menu_content_description">Show dropdown menu</string>
     <string name="fab_transformation_scrim_behavior" translatable="false">com.google.android.material.transformation.FabTransformationScrimBehavior</string>
     <string name="fab_transformation_sheet_behavior" translatable="false">com.google.android.material.transformation.FabTransformationSheetBehavior</string>
     <string name="game_duration">⏱ Duración de la partida</string>
+    <string name="game_over_title">Partida terminada</string>
     <string name="game_timer">⏱ %1$d:%2$02d</string>
     <string name="game_title">Trivial</string>
     <string name="hide_bottom_view_on_scroll_behavior" translatable="false">com.google.android.material.behavior.HideBottomViewOnScrollBehavior</string>
@@ -2825,11 +2830,15 @@
     <string name="time_up_title">⏰ ¡Se acabó el tiempo!</string>
     <string name="time_up_winner_subtitle">Gana %1$s con %2$s</string>
     <string name="turn_of">Turno de %s</string>
+    <string name="waiting_for">Esperando a %s</string>
     <string name="waiting_for_host">Esperando a que el anfitrión empiece la partida…</string>
+    <string name="waiting_for_roll">Esperando a que %s tire el dado</string>
     <string name="wrong_count">✗ %d</string>
     <string name="wrong_title">Incorrecto 😢</string>
+    <string name="you_are">Eres %s</string>
     <string name="you_won">¡Has ganado!</string>
     <string name="you_won_subtitle">Has conseguido todos los quesitos</string>
+    <string name="your_turn">Tu turno</string>
     <style name="AlertDialog.AppCompat" parent="Base.AlertDialog.AppCompat"/>
     <style name="AlertDialog.AppCompat.Light" parent="Base.AlertDialog.AppCompat.Light"/>
     <style name="Animation.AppCompat.Dialog" parent="Base.Animation.AppCompat.Dialog"/>

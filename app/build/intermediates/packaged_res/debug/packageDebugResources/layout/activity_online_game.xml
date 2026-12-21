@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pantalla de juego de la partida en red. Es la pantalla de juego normal con dos
+     diferencias: el resultado se muestra en la propia pantalla (sin alertas) y el
+     botón principal sirve para tirar el dado o para continuar tras el resultado. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".ui.OnlineGameActivity">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/appBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            app:subtitle="@string/you_are"
+            app:title="@string/game_title" />
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <LinearLayout
+        android:id="@+id/content"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="@dimen/screen_padding">
+
+        <TextView
+            android:id="@+id/timerLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginBottom="12dp"
+            android:fontFeatureSettings="tnum"
+            android:textAppearance="?attr/textAppearanceTitleMedium"
+            android:visibility="gone"
+            tools:text="⏱ 9:59"
+            tools:visibility="visible" />
+
+        <LinearLayout
+            android:id="@+id/cheesesRow"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:orientation="horizontal">
+
+            <View android:id="@+id/cheese0" android:layout_width="@dimen/cheese_size" android:layout_height="@dimen/cheese_size" android:tag="0" />
+            <View android:id="@+id/cheese1" android:layout_width="@dimen/cheese_size" android:layout_height="@dimen/cheese_size" android:layout_marginStart="8dp" android:tag="1" />
+            <View android:id="@+id/cheese2" android:layout_width="@dimen/cheese_size" android:layout_height="@dimen/cheese_size" android:layout_marginStart="8dp" android:tag="2" />
+            <View android:id="@+id/cheese3" android:layout_width="@dimen/cheese_size" android:layout_height="@dimen/cheese_size" android:layout_marginStart="8dp" android:tag="3" />
+            <View android:id="@+id/cheese4" android:layout_width="@dimen/cheese_size" android:layout_height="@dimen/cheese_size" android:layout_marginStart="8dp" android:tag="4" />
+            <View android:id="@+id/cheese5" android:layout_width="@dimen/cheese_size" android:layout_height="@dimen/cheese_size" android:layout_marginStart="8dp" android:tag="5" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/categoryView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="16dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="14dp"
+            android:paddingVertical="6dp">
+
+            <ImageView
+                android:id="@+id/categoryImageView"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:contentDescription="@null"
+                tools:src="@drawable/ic_question_mark" />
+
+            <TextView
+                android:id="@+id/categoryLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:textAppearance="?attr/textAppearanceLabelLarge"
+                tools:text="Sin categoría" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/questionTimerLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="12dp"
+            android:fontFeatureSettings="tnum"
+            android:textAppearance="?attr/textAppearanceTitleMedium"
+            android:textColor="?attr/colorOnSurfaceVariant"
+            android:visibility="gone"
+            tools:text="⏳ 30 s"
+            tools:visibility="visible" />
+
+        <TextView
+            android:id="@+id/questionLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:gravity="center"
+            android:minHeight="72dp"
+            android:textAppearance="?attr/textAppearanceTitleLarge"
+            tools:text="Esperando a que 🐙 Pulpo Pensador tire el dado" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/answersList"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="12dp"
+            android:layout_weight="1"
+            android:clipToPadding="false"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            tools:itemCount="4"
+            tools:listitem="@layout/item_answer" />
+
+        <!-- Resultado de la respuesta (en red no hay alertas) -->
+        <TextView
+            android:id="@+id/resultLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:textAppearance="?attr/textAppearanceTitleMedium"
+            android:visibility="gone"
+            tools:text="¡Correcto! 🎉 Has conseguido el quesito de Historia."
+            tools:visibility="visible" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/actionButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="@string/roll_dice"
+            app:icon="@drawable/ic_dice" />
+    </LinearLayout>
+</LinearLayout>

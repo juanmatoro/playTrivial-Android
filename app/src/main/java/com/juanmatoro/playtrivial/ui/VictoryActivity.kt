@@ -18,6 +18,8 @@ class VictoryActivity : AppCompatActivity() {
     companion object {
         const val EXTRA_PLAYERS = "players"
         const val EXTRA_IS_TIME_UP = "isTimeUp"
+        // En la partida en red no se puede repetir: el botón vuelve al inicio
+        const val EXTRA_ONLINE = "online"
     }
 
     private lateinit var binding: ActivityVictoryBinding
@@ -43,6 +45,10 @@ class VictoryActivity : AppCompatActivity() {
         val players = GameStorage.decodePlayers(intent.getStringExtra(EXTRA_PLAYERS).orEmpty())
         // true si la partida ha terminado porque se acabó el tiempo
         val isTimeUp = intent.getBooleanExtra(EXTRA_IS_TIME_UP, false)
+        if (intent.getBooleanExtra(EXTRA_ONLINE, false)) {
+            binding.playAgainButton.setText(R.string.back_to_start)
+            binding.playAgainButton.setIconResource(R.drawable.ic_home)
+        }
 
         // Clasificación: primero el ganador y después el resto por aciertos
         val sortedPlayers = Player.ranking(players).toMutableList()
