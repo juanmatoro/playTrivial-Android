@@ -80,6 +80,32 @@
                 app:icon="@drawable/ic_add" />
         </LinearLayout>
 
+        <!-- Duración máxima de la partida: botón desplegable (equivale al UIButton con menú de iOS) -->
+        <LinearLayout
+            android:id="@+id/durationRow"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/game_duration"
+                android:textAppearance="?attr/textAppearanceBodyLarge" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/durationButton"
+                style="?attr/materialButtonTonalStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:icon="@drawable/ic_arrow_drop_down"
+                app:iconGravity="end"
+                tools:text="Sin límite" />
+        </LinearLayout>
+
         <com.google.android.material.button.MaterialButton
             android:id="@+id/startButton"
             android:layout_width="match_parent"

@@ -7,7 +7,10 @@ import androidx.core.content.edit
 /** Estado de una partida pausada. */
 data class SavedGame(
     val players: List<Player>,
-    val currentPlayerIndex: Int
+    val currentPlayerIndex: Int,
+    // Límite de tiempo de la partida y tiempo restante, en segundos (null = sin límite)
+    val timeLimit: Int? = null,
+    val remainingSeconds: Int? = null
 ) {
     val currentPlayer: Player
         get() = players[currentPlayerIndex]

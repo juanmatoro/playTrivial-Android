@@ -14,7 +14,13 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.isVisible
 import androidx.core.view.updatePadding
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
 import com.google.android.material.color.MaterialColors
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.juanmatoro.playtrivial.R
@@ -34,6 +40,8 @@ class GameActivity : AppCompatActivity() {
     companion object {
         const val EXTRA_PLAYERS = "players"
         const val EXTRA_CURRENT_PLAYER_INDEX = "currentPlayerIndex"
+        const val EXTRA_TIME_LIMIT = "timeLimit"
+        const val EXTRA_REMAINING_SECONDS = "remainingSeconds"
     }
 
     private lateinit var binding: ActivityGameBinding
@@ -43,6 +51,18 @@ class GameActivity : AppCompatActivity() {
     private var currentPlayerIndex = 0
     private var currentQuestion: Question? = null
     private var selectedAnswer: Int? = null
+
+    // Límite de tiempo de la partida en segundos (null = sin límite)
+    private var timeLimit: Int? = null
+    private var remainingSeconds: Int? = null
+    private var isTimeUp = false
+    private var timerJob: Job? = null
+
+    // Alerta abierta en este momento (equivale a presentedViewController en iOS)
+    private var currentDialog: AlertDialog? = null
+
+    private val isDialogShowing: Boolean
+        get() = currentDialog?.isShowing == true
 
     private val currentPlayer: Player
         get() = players[currentPlayerIndex]
@@ -79,8 +99,22 @@ class GameActivity : AppCompatActivity() {
             players = GameStorage.decodePlayers(json)
         }
         currentPlayerIndex = intent.getIntExtra(EXTRA_CURRENT_PLAYER_INDEX, 0)
+        timeLimit = intent.getIntExtra(EXTRA_TIME_LIMIT, -1).takeIf { it >= 0 }
+        remainingSeconds = intent.getIntExtra(EXTRA_REMAINING_SECONDS, -1).takeIf { it >= 0 }
 
         startTurn()
+        updateTimerLabel()
+    }
+
+    override fun onStart() {
+        super.onStart()
+        startTimer()
+    }
+
+    override fun onStop() {
+        super.onStop()
+        // El reloj se para al salir de la pantalla (guardar, salir o pantalla final)
+        stopTimer()
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
@@ -102,7 +136,11 @@ class GameActivity : AppCompatActivity() {
             Player(name = player.name)
         }
         currentPlayerIndex = 0
+        remainingSeconds = timeLimit
+        isTimeUp = false
         startTurn()
+        updateTimerLabel()
+        startTimer()
     }
 
     /** Prepara la pantalla para que el jugador actual tire el dado. */
@@ -184,10 +222,76 @@ class GameActivity : AppCompatActivity() {
         answerAdapter.show(question, selectedAnswer)
     }
 
+    // MARK: - Tiempo de la partida
+
+    private fun startTimer() {
+        val seconds = remainingSeconds
+        if (seconds == null || seconds <= 0 || timerJob != null) return
+        // Corrutina ligada al ciclo de vida que descuenta un segundo cada vez
+        timerJob = lifecycleScope.launch {
+            while (isActive) {
+                delay(1_000)
+                if (!isActive) return@launch
+                timerTick()
+            }
+        }
+    }
+
+    private fun stopTimer() {
+        timerJob?.cancel()
+        timerJob = null
+    }
+
+    private fun timerTick() {
+        val seconds = remainingSeconds ?: return
+        remainingSeconds = (seconds - 1).coerceAtLeast(0)
+        updateTimerLabel()
+
+        if (remainingSeconds == 0) {
+            stopTimer()
+            isTimeUp = true
+            binding.rollDiceButton.isEnabled = false
+            // Si hay una pregunta pendiente o una alerta abierta, se termina al cerrarla
+            finishIfTimeIsUp()
+        }
+    }
+
+    private fun updateTimerLabel() {
+        val seconds = remainingSeconds
+        if (seconds == null) {
+            binding.timerLabel.isVisible = false
+            return
+        }
+        binding.timerLabel.isVisible = true
+        binding.timerLabel.text = getString(R.string.game_timer, seconds / 60, seconds % 60)
+        // En el último minuto el reloj se pone en rojo
+        binding.timerLabel.setTextColor(
+            if (seconds <= 60) {
+                ContextCompat.getColor(this, R.color.answer_wrong)
+            } else {
+                MaterialColors.getColor(binding.root, com.google.android.material.R.attr.colorOnSurface)
+            }
+        )
+    }
+
+    /**
+     * Termina la partida por tiempo si se ha agotado y no hay una pregunta ni una alerta pendiente.
+     * Devuelve true si la partida ha terminado.
+     */
+    private fun finishIfTimeIsUp(): Boolean {
+        val isQuestionPending = currentQuestion != null && selectedAnswer == null
+        if (!isTimeUp || isQuestionPending || isDialogShowing) return false
+        GameStorage.delete(this)
+        goToVictory()
+        return true
+    }
+
     /** Pregunta si guardar la partida antes de volver a la pantalla de selección de jugadores. */
     private fun exitClicked() {
+        if (isDialogShowing) return
         // Solo se puede guardar entre preguntas, para no esquivar una pregunta pendiente
-        val canSave = currentQuestion == null || selectedAnswer != null
+        // (y no si ya se ha acabado el tiempo)
+        val canSave = (currentQuestion == null || selectedAnswer != null) && !isTimeUp
 
         val builder = MaterialAlertDialogBuilder(this)
             .setTitle(R.string.exit_title)
@@ -197,13 +301,19 @@ class GameActivity : AppCompatActivity() {
                 GameStorage.delete(this)
                 finish()
             }
+            // Al seguir jugando (botón o gesto atrás), si el tiempo se acabó mientras tanto se termina
+            .setOnDismissListener {
+                currentDialog = null
+                if (!isFinishing) finishIfTimeIsUp()
+            }
         if (canSave) {
             builder.setPositiveButton(R.string.save_and_exit) { _, _ ->
-                GameStorage.save(this, SavedGame(players, currentPlayerIndex))
+                GameStorage.save(this, SavedGame(players, currentPlayerIndex, timeLimit, remainingSeconds))
                 finish()
             }
         }
         val dialog = builder.show()
+        currentDialog = dialog
         // «Salir sin guardar» en rojo, como la acción destructiva de iOS
         dialog.getButton(AlertDialog.BUTTON_NEGATIVE)
             ?.setTextColor(ContextCompat.getColor(this, R.color.answer_wrong))
@@ -230,27 +340,34 @@ class GameActivity : AppCompatActivity() {
                 updateCheeses()
                 message = getString(R.string.cheese_won, question.category.displayName)
             }
-            if (players.size > 1 && !currentPlayer.hasWon) {
+            if (isTimeUp && !currentPlayer.hasWon) {
+                message += "\n\n" + getString(R.string.time_over_message)
+            } else if (players.size > 1 && !currentPlayer.hasWon) {
                 message += "\n\n" + getString(R.string.keep_playing, currentPlayer.name)
             }
         } else {
             title = getString(R.string.wrong_title)
             message = getString(R.string.correct_answer_was, question.answers[question.correctAnswer])
-            if (players.size > 1) {
+            if (isTimeUp) {
+                message += "\n\n" + getString(R.string.time_over_message)
+            } else if (players.size > 1) {
                 val nextPlayer = players[(currentPlayerIndex + 1) % players.size]
                 message += "\n\n" + getString(R.string.next_turn, nextPlayer.name)
             }
         }
 
         // Si acierta sigue tirando; si falla, el turno pasa al siguiente jugador
-        MaterialAlertDialogBuilder(this)
+        currentDialog = MaterialAlertDialogBuilder(this)
             .setTitle(title)
             .setMessage(message)
             .setCancelable(false)
             .setPositiveButton(R.string.continue_button) { _, _ ->
+                currentDialog = null
                 if (currentPlayer.hasWon) {
                     GameStorage.delete(this)
                     goToVictory()
+                } else if (finishIfTimeIsUp()) {
+                    return@setPositiveButton
                 } else if (isCorrect) {
                     binding.rollDiceButton.isEnabled = true
                 } else {
@@ -262,8 +379,8 @@ class GameActivity : AppCompatActivity() {
 
     private fun goToVictory() {
         val intent = Intent(this, VictoryActivity::class.java)
-            .putExtra(VictoryActivity.EXTRA_WINNER_INDEX, currentPlayerIndex)
             .putExtra(VictoryActivity.EXTRA_PLAYERS, GameStorage.encodePlayers(players))
+            .putExtra(VictoryActivity.EXTRA_IS_TIME_UP, isTimeUp && !currentPlayer.hasWon)
         victoryLauncher.launch(intent)
     }
 }

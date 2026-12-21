@@ -4,7 +4,7 @@
             "outputFile": "com.juanmatoro.playtrivial.app-mergeDebugResources-38:/values-watch-v21/values-watch-v21.xml",
             "map": [
                 {
-                    "source": "/Users/Mananas/.gradle/caches/9.6.0/transforms/173f4001474bc20b46917b85a020e15c/transformed/appcompat-1.8.0/res/values-watch-v21/values-watch-v21.xml",
+                    "source": "/Users/Mananas/.gradle/caches/9.6.0/transforms/a8e286dbf385e2a46e1e1855f38b9c86/transformed/appcompat-1.8.0/res/values-watch-v21/values-watch-v21.xml",
                     "from": {
                         "startLines": "2,6,10",
                         "startColumns": "4,4,4",

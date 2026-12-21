@@ -40,6 +40,10 @@
         "source": "com.juanmatoro.playtrivial.app-main-42:/drawable/ic_replay.xml"
     },
     {
+        "merged": "com.juanmatoro.playtrivial.app-debug-40:/drawable_ic_arrow_drop_down.xml.flat",
+        "source": "com.juanmatoro.playtrivial.app-main-42:/drawable/ic_arrow_drop_down.xml"
+    },
+    {
         "merged": "com.juanmatoro.playtrivial.app-debug-40:/drawable_ic_soccer_ball.xml.flat",
         "source": "com.juanmatoro.playtrivial.app-main-42:/drawable/ic_soccer_ball.xml"
     },

@@ -44,6 +44,8 @@ dependencies {
     implementation(libs.androidx.activity.ktx)
     implementation(libs.androidx.constraintlayout)
     implementation(libs.androidx.recyclerview)
+    // lifecycleScope: corrutinas ligadas al ciclo de vida de la Activity (para el reloj de la partida)
+    implementation(libs.androidx.lifecycle.runtime.ktx)
 
     // Gson: convierte los modelos a JSON y viceversa (el equivalente a Codable en iOS).
     implementation(libs.gson)

@@ -16,8 +16,8 @@ import com.juanmatoro.playtrivial.databinding.ActivityVictoryBinding
 class VictoryActivity : AppCompatActivity() {
 
     companion object {
-        const val EXTRA_WINNER_INDEX = "winnerIndex"
         const val EXTRA_PLAYERS = "players"
+        const val EXTRA_IS_TIME_UP = "isTimeUp"
     }
 
     private lateinit var binding: ActivityVictoryBinding
@@ -41,14 +41,28 @@ class VictoryActivity : AppCompatActivity() {
         }
 
         val players = GameStorage.decodePlayers(intent.getStringExtra(EXTRA_PLAYERS).orEmpty())
-        val winner = players[intent.getIntExtra(EXTRA_WINNER_INDEX, 0)]
+        // true si la partida ha terminado porque se acabó el tiempo
+        val isTimeUp = intent.getBooleanExtra(EXTRA_IS_TIME_UP, false)
 
-        // Jugadores ordenados para mostrar primero al ganador
-        val sortedPlayers = listOf(winner) + players.filter { player ->
-            player.name != winner.name
+        // Clasificación: primero el ganador y después el resto por aciertos
+        val sortedPlayers = Player.ranking(players).toMutableList()
+        // Si alguien ha conseguido los 6 quesitos, es el ganador aunque tenga menos aciertos
+        val champion = sortedPlayers.indexOfFirst { it.hasWon }
+        if (champion >= 0) {
+            sortedPlayers.add(0, sortedPlayers.removeAt(champion))
         }
+        val winner = sortedPlayers[0]
 
-        if (players.size > 1) {
+        if (isTimeUp) {
+            binding.titleLabel.text = getString(R.string.time_up_title)
+            val correct = plural(winner.stats.totalCorrect, "acierto", "aciertos")
+            val cheeses = plural(winner.wonCategories.size, "quesito", "quesitos")
+            binding.subtitleLabel.text = when {
+                players.size == 1 -> getString(R.string.time_up_single_subtitle, correct, cheeses)
+                isDraw(sortedPlayers) -> getString(R.string.time_up_draw_subtitle)
+                else -> getString(R.string.time_up_winner_subtitle, winner.name, correct)
+            }
+        } else if (players.size > 1) {
             binding.titleLabel.text = getString(R.string.player_won, winner.name)
             binding.subtitleLabel.text = getString(R.string.player_won_subtitle)
         } else {
@@ -70,6 +84,15 @@ class VictoryActivity : AppCompatActivity() {
         // La única salida es «Jugar de nuevo» (también con el gesto «atrás»)
         binding.playAgainButton.setOnClickListener { playAgain() }
         onBackPressedDispatcher.addCallback(this) { playAgain() }
+    }
+
+    /** Hay empate si los dos primeros tienen los mismos aciertos y quesitos. */
+    private fun isDraw(sortedPlayers: List<Player>): Boolean {
+        if (sortedPlayers.size < 2) return false
+        val first = sortedPlayers[0]
+        val second = sortedPlayers[1]
+        return first.wonCategories.size == second.wonCategories.size
+            && first.stats.totalCorrect == second.stats.totalCorrect
     }
 
     /** Devuelve el número con la palabra en singular o plural según corresponda. */

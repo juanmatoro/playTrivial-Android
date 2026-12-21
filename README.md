@@ -73,6 +73,8 @@ app/src/main/
 | `Codable` + `JSONEncoder` | Gson |
 | `UserDefaults` | `SharedPreferences` |
 | SF Symbols | Vector drawables de Material Icons |
+| `UIButton` con `menu` | `MaterialButton` + `PopupMenu` |
+| `Task` + `Task.sleep` | Corrutina en `lifecycleScope` + `delay` |
 | `.systemBlue`, `.systemGreen`… | Los mismos colores en `colors.xml` |
 
 ---
@@ -220,15 +222,54 @@ La partida guardada se borra al ganar, al salir sin guardar y al empezar una par
 
 Cada jugador recibe al azar un nombre de animal sabio con su emoji («🦉 Búho Sabelotodo», «🐙 Pulpo Pensador»…) con `Player.randomPlayers(count)`. El máximo de jugadores es `Player.funNames.size`, así que nunca se repiten.
 
+### Paso 13 · Tiempo máximo de la partida
+
+Para que las partidas no se alarguen, en **Nueva partida** se puede elegir una duración máxima: Sin límite, 10, 15, 20, 30, 45 o 60 minutos.
+
+**Selector de duración.** Un `MaterialButton` que muestra la opción elegida y abre un `PopupMenu` con las opciones marcables (el equivalente al `UIButton` con `menu` de iOS):
+
+```kotlin
+val DURATION_OPTIONS: List<Int?> = listOf(null, 10, 15, 20, 30, 45, 60)
+
+DURATION_OPTIONS.forEachIndexed { index, minutes ->
+    popup.menu.add(0, index, index, durationTitle(minutes)).apply {
+        isCheckable = true
+        isChecked = minutes == selectedDuration
+    }
+}
+```
+
+**Cuenta atrás.** `GameActivity` guarda `timeLimit` y `remainingSeconds`, en segundos (`null` = sin límite), y muestra arriba un reloj «⏱ M:SS» que se pone en rojo en el último minuto. El reloj es una corrutina ligada al ciclo de vida que descuenta un segundo cada vez:
+
+```kotlin
+timerJob = lifecycleScope.launch {
+    while (isActive) {
+        delay(1_000)
+        timerTick()
+    }
+}
+```
+
+- Empieza en `onStart()` y se para en `onStop()`. Así el reloj no corre mientras la partida está guardada ni en la pantalla final.
+- Al guardar, `SavedGame` incluye `timeLimit` y `remainingSeconds`, y al continuar se sigue desde el tiempo que quedaba. Los valores viajan a `GameActivity` como extras del `Intent` (con `-1` para «sin límite», porque los extras no admiten enteros nulos).
+
+**Fin por tiempo.** Cuando el reloj llega a 0:00:
+
+- Si hay una pregunta sin responder o una alerta abierta, se espera a que se cierre. Para saber si hay una alerta abierta guardamos el `AlertDialog` actual en `currentDialog` (lo que en iOS es `presentedViewController`). Ya no se puede guardar ni volver a tirar.
+- La partida termina con `finishIfTimeIsUp()`: borra la partida guardada y abre la pantalla final.
+- **Gana quien tenga más aciertos**. Si empatan, gana quien tenga más quesitos, y si siguen empatados es empate. La clasificación la calcula `Player.ranking()`.
+- La pantalla final muestra «⏰ ¡Se acabó el tiempo!» y, por ejemplo, «Gana 🐢 Tortuga Erudita con 3 aciertos».
+- «Jugar de nuevo» reinicia la partida con el tiempo completo.
+
 ---
 
 ## Cómo jugar
 
-1. En **Nueva partida**, elige el número de jugadores (de 1 a 6) y pulsa **Empezar partida**.
+1. En **Nueva partida**, elige el número de jugadores (de 1 a 6) y, si quieres, una **duración máxima** de la partida (hasta 60 min). Pulsa **Empezar partida**.
 2. El jugador en turno pulsa **Tirar dado** para obtener una categoría y una pregunta.
 3. Toca la respuesta que creas correcta.
 4. Si aciertas, ganas el quesito de esa categoría (si no lo tenías ya) y **vuelves a tirar**. Si fallas, el turno pasa al siguiente jugador.
-5. El primero en conseguir los **6 quesitos** gana la partida.
+5. El primero en conseguir los **6 quesitos** gana la partida. Si se acaba el tiempo antes, gana quien tenga **más aciertos**.
 6. En la pantalla final verás cuántas preguntas ha acertado y fallado cada jugador en cada categoría.
 7. Con **Salir** puedes abandonar la partida, guardándola para continuarla más tarde o sin guardar.
 

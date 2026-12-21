@@ -16,6 +16,7 @@ dimen card_corner_radius
 dimen cheese_size
 dimen screen_padding
 drawable ic_add
+drawable ic_arrow_drop_down
 drawable ic_columns
 drawable ic_dice
 drawable ic_exit
@@ -52,6 +53,8 @@ id continueCard
 id continueSubtitle
 id correctLabel
 id decreaseButton
+id durationButton
+id durationRow
 id headerLabel
 id increaseButton
 id playAgainButton
@@ -63,6 +66,7 @@ id startButton
 id statsList
 id subtitleLabel
 id summaryLabel
+id timerLabel
 id titleLabel
 id toolbar
 id wrongLabel
@@ -90,11 +94,15 @@ string exit_message_can_save
 string exit_message_cannot_save
 string exit_title
 string exit_without_saving
+string game_duration
+string game_timer
 string game_title
 string keep_playing
 string keep_playing_button
+string minutes_short
 string next_turn
 string no_category
+string no_limit
 string play_again
 string player_section_header
 string player_won
@@ -113,6 +121,11 @@ string saved_game_message
 string saved_game_title
 string start_game
 string start_new
+string time_over_message
+string time_up_draw_subtitle
+string time_up_single_subtitle
+string time_up_title
+string time_up_winner_subtitle
 string turn_of
 string wrong_count
 string wrong_title

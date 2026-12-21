@@ -7,6 +7,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
+import androidx.appcompat.widget.PopupMenu
 import androidx.core.view.updatePadding
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.juanmatoro.playtrivial.R
@@ -21,13 +22,19 @@ class PlayersActivity : AppCompatActivity() {
     companion object {
         const val MIN_PLAYERS = 1
         val MAX_PLAYERS = Player.funNames.size
+
+        // Duraciones posibles de la partida en minutos (null = sin límite)
+        val DURATION_OPTIONS: List<Int?> = listOf(null, 10, 15, 20, 30, 45, 60)
+
         private const val STATE_PLAYERS_COUNT = "playersCount"
+        private const val STATE_DURATION = "duration"
     }
 
     private lateinit var binding: ActivityPlayersBinding
 
     private var savedGame: SavedGame? = null
     private var playersCount = MIN_PLAYERS
+    private var selectedDuration: Int? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -43,7 +50,9 @@ class PlayersActivity : AppCompatActivity() {
         }
 
         playersCount = savedInstanceState?.getInt(STATE_PLAYERS_COUNT) ?: MIN_PLAYERS
+        selectedDuration = savedInstanceState?.getInt(STATE_DURATION, 0)?.takeIf { it > 0 }
         updatePlayersCount()
+        updateDurationButton()
 
         binding.decreaseButton.setOnClickListener {
             playersCount = (playersCount - 1).coerceAtLeast(MIN_PLAYERS)
@@ -53,6 +62,7 @@ class PlayersActivity : AppCompatActivity() {
             playersCount = (playersCount + 1).coerceAtMost(MAX_PLAYERS)
             updatePlayersCount()
         }
+        binding.durationButton.setOnClickListener { showDurationMenu() }
         binding.startButton.setOnClickListener { startClicked() }
         binding.continueCard.setOnClickListener { continueClicked() }
     }
@@ -66,6 +76,33 @@ class PlayersActivity : AppCompatActivity() {
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         outState.putInt(STATE_PLAYERS_COUNT, playersCount)
+        outState.putInt(STATE_DURATION, selectedDuration ?: 0)
+    }
+
+    /** Menú desplegable para elegir la duración máxima de la partida. */
+    private fun showDurationMenu() {
+        val popup = PopupMenu(this, binding.durationButton)
+        DURATION_OPTIONS.forEachIndexed { index, minutes ->
+            popup.menu.add(0, index, index, durationTitle(minutes)).apply {
+                isCheckable = true
+                isChecked = minutes == selectedDuration
+            }
+        }
+        popup.menu.setGroupCheckable(0, true, true)
+        popup.setOnMenuItemClickListener { item ->
+            selectedDuration = DURATION_OPTIONS[item.itemId]
+            updateDurationButton()
+            true
+        }
+        popup.show()
+    }
+
+    private fun durationTitle(minutes: Int?): String {
+        return if (minutes == null) getString(R.string.no_limit) else getString(R.string.minutes_short, minutes)
+    }
+
+    private fun updateDurationButton() {
+        binding.durationButton.text = durationTitle(selectedDuration)
     }
 
     private fun updatePlayersCount() {
@@ -104,23 +141,31 @@ class PlayersActivity : AppCompatActivity() {
                 .setPositiveButton(R.string.start_new) { _, _ ->
                     GameStorage.delete(this)
                     savedGame = null
-                    startGame(Player.randomPlayers(playersCount), currentPlayerIndex = 0)
+                    startNewGame()
                 }
                 .show()
             return
         }
-        startGame(Player.randomPlayers(playersCount), currentPlayerIndex = 0)
+        startNewGame()
+    }
+
+    private fun startNewGame() {
+        val timeLimit = selectedDuration?.let { it * 60 }
+        startGame(Player.randomPlayers(playersCount), currentPlayerIndex = 0, timeLimit = timeLimit, remainingSeconds = timeLimit)
     }
 
     private fun continueClicked() {
         val game = savedGame ?: return
-        startGame(game.players, game.currentPlayerIndex)
+        startGame(game.players, game.currentPlayerIndex, game.timeLimit, game.remainingSeconds)
     }
 
-    private fun startGame(players: List<Player>, currentPlayerIndex: Int) {
+    private fun startGame(players: List<Player>, currentPlayerIndex: Int, timeLimit: Int?, remainingSeconds: Int?) {
         val intent = Intent(this, GameActivity::class.java)
             .putExtra(GameActivity.EXTRA_PLAYERS, GameStorage.encodePlayers(players))
             .putExtra(GameActivity.EXTRA_CURRENT_PLAYER_INDEX, currentPlayerIndex)
+            // -1 en los extras significa "sin límite" (los extras no admiten Int nulos)
+            .putExtra(GameActivity.EXTRA_TIME_LIMIT, timeLimit ?: -1)
+            .putExtra(GameActivity.EXTRA_REMAINING_SECONDS, remainingSeconds ?: -1)
         startActivity(intent)
     }
 }

@@ -4,7 +4,7 @@
             "outputFile": "com.juanmatoro.playtrivial.app-mergeDebugResources-38:/values-v24/values-v24.xml",
             "map": [
                 {
-                    "source": "/Users/Mananas/.gradle/caches/9.6.0/transforms/173f4001474bc20b46917b85a020e15c/transformed/appcompat-1.8.0/res/values-v24/values-v24.xml",
+                    "source": "/Users/Mananas/.gradle/caches/9.6.0/transforms/a8e286dbf385e2a46e1e1855f38b9c86/transformed/appcompat-1.8.0/res/values-v24/values-v24.xml",
                     "from": {
                         "startLines": "2,3",
                         "startColumns": "4,4",
@@ -14,7 +14,7 @@
                     }
                 },
                 {
-                    "source": "/Users/Mananas/.gradle/caches/9.6.0/transforms/c74fc1ec3d942eeecd9b014c0936f8c4/transformed/material-1.14.0/res/values-v24/values-v24.xml",
+                    "source": "/Users/Mananas/.gradle/caches/9.6.0/transforms/041565d0c0fc8c80495e9be900fb2918/transformed/material-1.14.0/res/values-v24/values-v24.xml",
                     "from": {
                         "startLines": "2,3,4,5,6,12,18,24,30,33,36,39,42",
                         "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4",

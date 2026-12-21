@@ -39,6 +39,12 @@ public final class ActivityPlayersBinding implements ViewBinding {
   public final MaterialButton decreaseButton;
 
   @NonNull
+  public final MaterialButton durationButton;
+
+  @NonNull
+  public final LinearLayout durationRow;
+
+  @NonNull
   public final MaterialButton increaseButton;
 
   @NonNull
@@ -56,6 +62,7 @@ public final class ActivityPlayersBinding implements ViewBinding {
   private ActivityPlayersBinding(@NonNull LinearLayout rootView, @NonNull AppBarLayout appBar,
       @NonNull LinearLayout content, @NonNull MaterialCardView continueCard,
       @NonNull TextView continueSubtitle, @NonNull MaterialButton decreaseButton,
+      @NonNull MaterialButton durationButton, @NonNull LinearLayout durationRow,
       @NonNull MaterialButton increaseButton, @NonNull TextView playersCountLabel,
       @NonNull LinearLayout root, @NonNull MaterialButton startButton,
       @NonNull MaterialToolbar toolbar) {
@@ -65,6 +72,8 @@ public final class ActivityPlayersBinding implements ViewBinding {
     this.continueCard = continueCard;
     this.continueSubtitle = continueSubtitle;
     this.decreaseButton = decreaseButton;
+    this.durationButton = durationButton;
+    this.durationRow = durationRow;
     this.increaseButton = increaseButton;
     this.playersCountLabel = playersCountLabel;
     this.root = root;
@@ -129,6 +138,18 @@ public final class ActivityPlayersBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.durationButton;
+      MaterialButton durationButton = ViewBindings.findChildViewById(rootView, id);
+      if (durationButton == null) {
+        break missingId;
+      }
+
+      id = R.id.durationRow;
+      LinearLayout durationRow = ViewBindings.findChildViewById(rootView, id);
+      if (durationRow == null) {
+        break missingId;
+      }
+
       id = R.id.increaseButton;
       MaterialButton increaseButton = ViewBindings.findChildViewById(rootView, id);
       if (increaseButton == null) {
@@ -156,8 +177,8 @@ public final class ActivityPlayersBinding implements ViewBinding {
       }
 
       return new ActivityPlayersBinding((LinearLayout) rootView, appBar, content, continueCard,
-          continueSubtitle, decreaseButton, increaseButton, playersCountLabel, root, startButton,
-          toolbar);
+          continueSubtitle, decreaseButton, durationButton, durationRow, increaseButton,
+          playersCountLabel, root, startButton, toolbar);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

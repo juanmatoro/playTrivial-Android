@@ -14,6 +14,7 @@ int dimen card_corner_radius 0x0
 int dimen cheese_size 0x0
 int dimen screen_padding 0x0
 int drawable ic_add 0x0
+int drawable ic_arrow_drop_down 0x0
 int drawable ic_columns 0x0
 int drawable ic_dice 0x0
 int drawable ic_exit 0x0
@@ -50,6 +51,8 @@ int id continueCard 0x0
 int id continueSubtitle 0x0
 int id correctLabel 0x0
 int id decreaseButton 0x0
+int id durationButton 0x0
+int id durationRow 0x0
 int id headerLabel 0x0
 int id increaseButton 0x0
 int id playAgainButton 0x0
@@ -61,6 +64,7 @@ int id startButton 0x0
 int id statsList 0x0
 int id subtitleLabel 0x0
 int id summaryLabel 0x0
+int id timerLabel 0x0
 int id titleLabel 0x0
 int id toolbar 0x0
 int id wrongLabel 0x0
@@ -88,11 +92,15 @@ int string exit_message_can_save 0x0
 int string exit_message_cannot_save 0x0
 int string exit_title 0x0
 int string exit_without_saving 0x0
+int string game_duration 0x0
+int string game_timer 0x0
 int string game_title 0x0
 int string keep_playing 0x0
 int string keep_playing_button 0x0
+int string minutes_short 0x0
 int string next_turn 0x0
 int string no_category 0x0
+int string no_limit 0x0
 int string play_again 0x0
 int string player_section_header 0x0
 int string player_won 0x0
@@ -111,6 +119,11 @@ int string saved_game_message 0x0
 int string saved_game_title 0x0
 int string start_game 0x0
 int string start_new 0x0
+int string time_over_message 0x0
+int string time_up_draw_subtitle 0x0
+int string time_up_single_subtitle 0x0
+int string time_up_title 0x0
+int string time_up_winner_subtitle 0x0
 int string turn_of 0x0
 int string wrong_count 0x0
 int string wrong_title 0x0
