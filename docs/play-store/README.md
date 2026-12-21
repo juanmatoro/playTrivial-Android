@@ -53,13 +53,13 @@ El fichero queda en `app/build/outputs/bundle/release/app-release.aab`. Antes de
 
 **Categoría:** Juegos > Preguntas y respuestas (Trivia).
 
-**Gráficos:**
+**Gráficos:** el icono, el gráfico de funciones y la captura 05 se han declarado en Play como creados o editados con IA, porque el icono está hecho con IA.
 
 | Recurso | Tamaño | Estado |
 |---|---|---|
 | Icono | 512 × 512 PNG | `icon-512.png` (sale del icono de iOS) |
-| Gráfico de funciones | 1024 × 500 PNG o JPG | pendiente |
-| Capturas de móvil | mínimo 2, entre 320 y 3840 px | pendientes: hacerlas en el móvil (inicio, tablero, pregunta, sala de partida en red) |
+| Gráfico de funciones | 1024 × 500 PNG o JPG | `feature-graphic.png` |
+| Capturas de móvil | mínimo 2, entre 320 y 3840 px | `screenshots/01…06` (1080 × 1920, sacadas del emulador y maquetadas con titular) |
 
 ## 4. Contenido de la app (Play Console > Política)
 
